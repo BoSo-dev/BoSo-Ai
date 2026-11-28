@@ -1,6 +1,6 @@
 # 공통 모델 호출 기반 — 3-B
 
-`feat/llm-client`는 기존 정책 입력을 Gemini REST에 전달하고 요약·To-Do **검수 후보**를 검증하는 기반이다. 별도 웹서버·DB·공개 API·최종 적격 판정·챗봇 이전은 추가하지 않는다. 기존 백엔드 챗봇은 수정하지 않았다. 상세 요약/To-Do 프롬프트와 품질 평가는 후속 브랜치 범위다.
+`feat/llm-client`는 기존 정책 입력을 Gemini REST에 전달하고 요약·To-Do **검수 후보**를 검증하는 기반이다. 별도 웹서버·DB·공개 API·최종 적격 판정·챗봇 이전은 추가하지 않는다. 기존 백엔드 챗봇은 수정하지 않았다. 요약 전용 지침과 호출 함수는 [정책 요약](POLICY_SUMMARY.md)에 설명한다. To-Do 상세 프롬프트와 실제 모델 품질 평가는 후속 단계다.
 
 ## 사용
 
@@ -34,7 +34,7 @@ todos = client.generate(context, task="todos")
 
 형식은 [기존 내부 계약 제안](AI_CONTRACTS.md)의 필드를 유지한다. `src/boso_ai/results.py`의 엄격한 Pydantic 모델은 알 수 없는 필드·형변환·빈 문자열·허용되지 않은 코드를 거부한다. 임의 UUID·steps·사용자별 완료 상태를 모델이 반환하면 허용하지 않는다.
 
-- `SummaryCandidate`: summary(1~1000자), change_summary(null 또는 1~2000자), source_keys(현재 출처 키 1~10개), needs_review, review_reasons. 이전 자료가 없으면 change_summary=null이고 검토가 필요하다.
+- `SummaryCandidate`: summary(1~1000자), change_summary(null 또는 1~2000자), source_keys(현재 출처 키 1~10개), needs_review, review_reasons. 이전 자료가 없으면 change_summary=null이고 검토가 필요하다. 이전 자료가 있어도 change_summary가 null인 비교 미확인 응답은 검토가 필요하다.
 - `TodoCandidate`: eligibility, actions(최대 30개), evidence(최대 90개), needs_review, review_reasons. 각 행동의 키·제목·설명·due_date·url을 모두 반환해야 하며 미확인 날짜/URL은 null이다. 행동이 없으면 actions/evidence는 빈 배열이다.
 - `EligibilityCandidate`: 나이 범위·허용 지역/카드/수단 코드·추가 조건·requires_confirmation. 백엔드와 동일하게 나이는 0~150, 추가 조건은 최대 20개다. `other_or_none`은 적격 근거가 아니므로 거부한다. 상충 나이·중복 조건·추가 조건 또는 기후동행카드의 확인 누락을 거부한다. 아무 조건도 추출하지 못한 빈 결과를 자동 적격으로 취급하지 않는다.
 - 각 행동에는 현재 정책 content에 그대로 존재하는 인용과 유효한 action_key/source_key가 필요하다. 기한은 해당 인용에 ISO 날짜로 명시된 경우만 허용한다. 예를 들어 원문이 ‘12월 말’뿐이면 연도를 추정하지 않고 null로 남겨야 한다.
