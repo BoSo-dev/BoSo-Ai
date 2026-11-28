@@ -150,6 +150,12 @@ class TodoCandidate(ReviewCandidate):
     actions: list[ActionCandidate] = Field(max_length=30)
     evidence: list[ActionEvidence] = Field(max_length=90)
 
+    @model_validator(mode="after")
+    def unresolved_conditions_require_review(self):
+        if self.eligibility.requires_confirmation and not self.needs_review:
+            raise ValueError("unresolved conditions require review")
+        return self
+
 
 def validate_grounding(result: SummaryCandidate | TodoCandidate, context: PolicyContext) -> None:
     """참조·직접 인용·명시적 날짜만 검사한다. 의미·자격의 사실 검수는 별도다."""
@@ -182,7 +188,9 @@ def validate_grounding(result: SummaryCandidate | TodoCandidate, context: Policy
         quotes = [item.quote for item in result.evidence if item.action_key == action.action_key]
         if not quotes:
             raise ValueError("action evidence required")
-        if action.due_date is not None and not any(action.due_date in quote for quote in quotes):
+        if action.due_date is not None and not any(
+            re.search(rf"(?<!\d){re.escape(action.due_date)}(?!\d)", quote) for quote in quotes
+        ):
             raise ValueError("explicit deadline evidence required")
         if action.url is not None and action.url not in urls:
             raise ValueError("action URL must use an input source")
