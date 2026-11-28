@@ -26,7 +26,7 @@ todos = client.generate(context, task="todos")
 | `GEMINI_API_KEY` | 없음 | 실제 호출 시 필수 |
 | `GEMINI_MODEL` | 없음 | 계정에서 JSON Schema 출력을 지원하는 `gemini-…` 모델명 |
 | `GEMINI_TIMEOUT_SECONDS` | 10 | 0 초과~120초 |
-| `GEMINI_MAX_OUTPUT_TOKENS` | 4096 | 256~8192 |
+| `GEMINI_MAX_OUTPUT_TOKENS` | 4096 | 128~8192 |
 | `LLM_MAX_ATTEMPTS` | 3 | 최초 요청 포함 1~3회 |
 | `LLM_TOTAL_TIMEOUT_SECONDS` | 35 | 0 초과~300초, 재시도 전체 예산 |
 
