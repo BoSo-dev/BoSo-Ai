@@ -4,7 +4,6 @@ import importlib
 import io
 import json
 import os
-import runpy
 import sys
 from datetime import date
 from pathlib import Path
@@ -51,8 +50,6 @@ def server(monkeypatch):
         "sql": "sqlalchemy",
     }
     loaded = {key: importlib.import_module(name) for key, name in modules.items()}
-    review = Path(__file__).resolve().parents[1] / "integration/server_chat_client.py"
-    loaded["generate"] = runpy.run_path(str(review))["generate"]
     return SimpleNamespace(root=root, **loaded)
 
 
@@ -99,7 +96,6 @@ def graph(server, tmp_path, monkeypatch):
         gemini_max_output_tokens=128,
     )
     monkeypatch.setattr(server.chat, "get_chat_settings", lambda: settings)
-    monkeypatch.setattr(server.chat_client, "generate", server.generate)
     try:
         with server.orm.Session(engine) as db, db.begin():
             user = server.models.User(
