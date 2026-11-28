@@ -118,6 +118,10 @@ source_keys는 입력 sources에 실제 존재하는 키만 사용한다. previo
 
 ## 4. 기존 챗봇 계약 유지
 
+4-B에서 이 계약의 `ChatContext`, `ChatReply`, `answer_policy_question`을 AI 패키지에
+구현했다. [정책 챗봇 안내](POLICY_CHATBOT.md)의 입력·근거 검증과 고정 안내 규칙을
+사용하며, 기존 서버 호출의 실제 교체와 공개 오류 매핑은 6번 연동 작업이다.
+
 기준: [챗봇 스키마](https://github.com/BoSo-dev/BoSo-server/blob/56776dcddaab51ec58b63c56f929f4c34a68187a/app/modules/chat/schemas.py), [처리 흐름](https://github.com/BoSo-dev/BoSo-server/blob/56776dcddaab51ec58b63c56f929f4c34a68187a/app/modules/chat/service.py).
 
 ### 프론트 → 백엔드

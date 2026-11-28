@@ -1,0 +1,19 @@
+{
+  "question": "이 가상 정책에서 확인할 조건이 무엇인가요?",
+  "conversation": [{
+    "question": "가상 정책의 확인 절차를 알려주세요.",
+    "answer": "직접 작성한 가상 자료이며 실제 신청 안내가 아닙니다."
+  }],
+  "policies": [{
+    "version_id": "00000000-0000-4000-8000-000000000003",
+    "title": "가상 정책: 확인 절차 안내",
+    "summary": "직접 작성한 가상 자료로 실제 정책이 아닙니다.",
+    "content": "[가상 자료] 안내에 명시된 조건을 확인하세요. 신청 기한은 명시되지 않았습니다.",
+    "state": "active",
+    "effective_from": "2026-11-01",
+    "effective_until": null,
+    "assessment": {"state": "unknown", "reasons": ["age", "region_code"]},
+    "actions": [{"title": "안내 확인", "description": "가상 안내의 확인 절차를 살펴보세요.", "due_date": null}],
+    "source_keys": ["sample_notice"]
+  }]
+}
