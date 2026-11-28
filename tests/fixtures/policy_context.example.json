@@ -1,0 +1,45 @@
+{
+  "reference_date": "2026-11-29",
+  "policy": {
+    "policy_id": "00000000-0000-4000-8000-000000000001",
+    "version_id": "00000000-0000-4000-8000-000000000003",
+    "policy_key": "sample-card",
+    "version": 2,
+    "title": "가상 정책: 확인 절차 변경",
+    "content": "[가상 자료] 이용자는 공식 안내의 확인 절차를 살펴보세요.\n신청 기한은 이 자료에 명시되어 있지 않습니다.",
+    "effective_from": "2026-11-01",
+    "effective_until": null,
+    "is_example": true,
+    "sources": [{
+      "source_key": "sample_notice",
+      "kind": "example",
+      "url": "https://example.invalid/sample-card",
+      "title": "직접 작성한 테스트 자료 — 공식 출처 아님",
+      "external_id": null,
+      "checked_on": "2026-11-29",
+      "usage_note": "직접 작성한 가상 자료. 실제 정책 안내와 등록에 사용하지 않음.",
+      "reuse_confirmed": true
+    }]
+  },
+  "previous": {
+    "policy_id": "00000000-0000-4000-8000-000000000001",
+    "version_id": "00000000-0000-4000-8000-000000000002",
+    "policy_key": "sample-card",
+    "version": 1,
+    "title": "가상 정책: 최초 안내",
+    "content": "[가상 자료] 이용자는 안내 내용을 확인하세요.",
+    "effective_from": "2026-10-01",
+    "effective_until": "2026-10-31",
+    "is_example": true,
+    "sources": [{
+      "source_key": "sample_notice",
+      "kind": "example",
+      "url": "https://example.invalid/sample-card-v1",
+      "title": "직접 작성한 이전 버전 테스트 자료 — 공식 출처 아님",
+      "external_id": null,
+      "checked_on": "2026-10-01",
+      "usage_note": "직접 작성한 가상 자료. 실제 정책 안내와 등록에 사용하지 않음.",
+      "reuse_confirmed": true
+    }]
+  }
+}
