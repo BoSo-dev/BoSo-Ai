@@ -28,6 +28,7 @@ GitHub CI도 같은 검사를 Python 3.12·3.14에서 실행하도록 구성했�
 
 ## 협업
 
+- [정책 입력 모듈 사용법](docs/POLICY_CONTEXT.md)
 - [에이전트 공통 지침](AGENTS.md)
 - [커밋 스킬](.agents/skills/commit/SKILL.md): `$commit` 또는 커밋 요청
 - [PR 스킬](.agents/skills/pr/SKILL.md): `$pr` 또는 PR 작성·생성 요청
