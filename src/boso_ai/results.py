@@ -1,0 +1,157 @@
+"""검수용 내부 후보 계약. 백엔드 등록·개인화 결과가 아니다."""
+
+import re
+from datetime import date
+from typing import Annotated, Literal
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
+
+from boso_ai.policy_context import PolicyContext
+
+Text = Annotated[str, StringConstraints(min_length=1, max_length=10000, pattern=r"\S")]
+Key = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
+Region = Literal[
+    "seoul",
+    "busan",
+    "daegu",
+    "incheon",
+    "gwangju",
+    "daejeon",
+    "ulsan",
+    "sejong",
+    "gyeonggi",
+    "gangwon",
+    "chungbuk",
+    "chungnam",
+    "jeonbuk",
+    "jeonnam",
+    "gyeongbuk",
+    "gyeongnam",
+    "jeju",
+]
+
+
+class CandidateModel(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+
+class ReviewCandidate(CandidateModel):
+    needs_review: bool
+    review_reasons: list[Text] = Field(max_length=20)
+
+    @model_validator(mode="after")
+    def consistent_review(self):
+        if self.needs_review != bool(self.review_reasons):
+            raise ValueError("review flag and reasons must agree")
+        return self
+
+
+class SummaryCandidate(ReviewCandidate):
+    summary: Annotated[Text, Field(max_length=1000)]
+    change_summary: Annotated[Text, Field(max_length=2000)] | None
+    source_keys: list[Key] = Field(min_length=1, max_length=10)
+
+
+class EligibilityCandidate(CandidateModel):
+    age_min: int | None = Field(ge=0, le=130)
+    age_max: int | None = Field(ge=0, le=130)
+    region_codes: list[Region] = Field(max_length=17)
+    transport_cards: list[Literal["k_pass", "climate_card"]] = Field(max_length=2)
+    transport_modes: list[Literal["bus", "subway"]] = Field(max_length=2)
+    additional_requirements: list[Text] = Field(max_length=30)
+    requires_confirmation: bool
+
+    @model_validator(mode="after")
+    def consistent_conditions(self):
+        if self.age_min is not None and self.age_max is not None and self.age_min > self.age_max:
+            raise ValueError("invalid age range")
+        for values in (self.region_codes, self.transport_cards, self.transport_modes):
+            if len(values) != len(set(values)):
+                raise ValueError("duplicate condition")
+        uncertain = (
+            self.additional_requirements
+            or "climate_card" in self.transport_cards
+            or not any(
+                (
+                    self.age_min is not None,
+                    self.age_max is not None,
+                    self.region_codes,
+                    self.transport_cards,
+                    self.transport_modes,
+                )
+            )
+        )
+        if uncertain and not self.requires_confirmation:
+            raise ValueError("unresolved conditions need confirmation")
+        return self
+
+
+class ActionCandidate(CandidateModel):
+    action_key: Key
+    title: Annotated[Text, Field(max_length=200)]
+    description: Text
+    due_date: str | None
+    url: Annotated[str, Field(min_length=1, max_length=2048)] | None
+
+    @field_validator("due_date")
+    @classmethod
+    def valid_due_date(cls, value):
+        if value is not None:
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+                raise ValueError("ISO date required")
+            date.fromisoformat(value)
+        return value
+
+
+class ActionEvidence(CandidateModel):
+    action_key: Key
+    source_key: Key
+    quote: Text
+
+
+class TodoCandidate(ReviewCandidate):
+    eligibility: EligibilityCandidate
+    actions: list[ActionCandidate] = Field(max_length=30)
+    evidence: list[ActionEvidence] = Field(max_length=90)
+
+
+def validate_grounding(result: SummaryCandidate | TodoCandidate, context: PolicyContext) -> None:
+    """참조·직접 인용·명시적 날짜만 검사한다. 의미·자격의 사실 검수는 별도다."""
+    keys = {source.source_key for source in context.policy.sources}
+    if context.policy.is_example and not result.needs_review:
+        raise ValueError("example requires review")
+    if isinstance(result, SummaryCandidate):
+        if (
+            len(result.source_keys) != len(set(result.source_keys))
+            or not set(result.source_keys) <= keys
+        ):
+            raise ValueError("unknown or duplicate source")
+        if context.previous is None and (
+            result.change_summary is not None or not result.needs_review
+        ):
+            raise ValueError("previous version missing")
+        return
+    actions = {action.action_key: action for action in result.actions}
+    if len(actions) != len(result.actions):
+        raise ValueError("duplicate action")
+    for evidence in result.evidence:
+        if evidence.action_key not in actions or evidence.source_key not in keys:
+            raise ValueError("unknown evidence reference")
+        if evidence.quote not in context.policy.content:
+            raise ValueError("quote not found in current content")
+    urls = {source.url for source in context.policy.sources}
+    for action in result.actions:
+        quotes = [item.quote for item in result.evidence if item.action_key == action.action_key]
+        if not quotes:
+            raise ValueError("action evidence required")
+        if action.due_date is not None and not any(action.due_date in quote for quote in quotes):
+            raise ValueError("explicit deadline evidence required")
+        if action.url is not None and action.url not in urls:
+            raise ValueError("action URL must use an input source")

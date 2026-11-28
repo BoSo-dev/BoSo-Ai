@@ -1,7 +1,8 @@
 # BoSo AI
 
 교통 정책 요약, 개인별 To-Do 후보 추출, 정책 기반 챗봇을 개발하는 레포입니다.
-현재는 개발 환경과 에이전트 작업 지침을 구성한 단계입니다.
+정책 입력 준비와 공통 Gemini 호출·요약/To-Do 후보 형식 검증을 구현했습니다.
+상세 프롬프트·품질 평가·백엔드 연결은 후속 단계이며 기존 챗봇은 변경하지 않습니다.
 
 ## 시작하기
 
@@ -14,7 +15,15 @@ python -m venv .venv
 ```
 
 macOS/Linux에서는 `.venv\Scripts\python` 대신 `.venv/bin/python`을 사용합니다.
-현재는 API 키 없이 실행됩니다. LLM 제공자와 웹 프레임워크는 미정입니다.
+기본 실행과 테스트에는 API 키가 필요 없습니다. 실제 모델 호출은 환경변수 설정과
+`--live`가 필요하며 `.env`는 자동 로드하지 않습니다. 별도 웹서버는 추가하지 않습니다.
+
+```powershell
+.venv\Scripts\python -m boso_ai --input tests/fixtures/policy_context.example.json --allow-examples
+```
+
+위 명령은 가상 원문 입력만 검사하고 모델을 호출하지 않습니다. 실제 요약·To-Do 호출,
+설정·오류·형식 검증 및 미검증 범위는 [공통 모델 호출 안내](docs/LLM_CLIENT.md)를 확인하세요.
 
 ## 검사
 
@@ -29,6 +38,7 @@ GitHub CI도 같은 검사를 Python 3.12·3.14에서 실행하도록 구성했�
 ## 협업
 
 - [정책 입력 모듈 사용법](docs/POLICY_CONTEXT.md)
+- [공통 모델 호출·결과 형식](docs/LLM_CLIENT.md)
 - [에이전트 공통 지침](AGENTS.md)
 - [커밋 스킬](.agents/skills/commit/SKILL.md): `$commit` 또는 커밋 요청
 - [PR 스킬](.agents/skills/pr/SKILL.md): `$pr` 또는 PR 작성·생성 요청
