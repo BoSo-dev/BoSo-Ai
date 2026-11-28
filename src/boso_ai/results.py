@@ -1,11 +1,13 @@
-"""검수용 내부 후보 계약. 백엔드 등록·개인화 결과가 아니다."""
+"""AI 내부 결과 계약. 백엔드 등록·개인화 판정 결과가 아니다."""
 
 import re
 from datetime import date
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import (
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     Field,
     StringConstraints,
@@ -17,6 +19,9 @@ from boso_ai.policy_context import PolicyContext
 
 Text = Annotated[str, StringConstraints(min_length=1, max_length=10000, pattern=r"\S")]
 Key = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
+VersionId = Annotated[
+    UUID, BeforeValidator(lambda value: UUID(value) if isinstance(value, str) else value)
+]
 Region = Literal[
     "seoul",
     "busan",
@@ -40,6 +45,19 @@ Region = Literal[
 
 class CandidateModel(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+
+class ChatReference(CandidateModel):
+    version_id: VersionId
+    source_key: Key
+
+
+class ChatReply(CandidateModel):
+    """기존 백엔드 ModelReply와 동일한 필드. URL·사용자 To-Do는 서버가 구성한다."""
+
+    answer: Annotated[Text, Field(max_length=4000)]
+    references: list[ChatReference] = Field(max_length=10)
+    needs_more_info: bool
 
 
 class ReviewCandidate(CandidateModel):
