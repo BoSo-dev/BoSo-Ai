@@ -54,9 +54,20 @@ class ReviewCandidate(CandidateModel):
 
 
 class SummaryCandidate(ReviewCandidate):
-    summary: Annotated[Text, Field(max_length=1000)]
-    change_summary: Annotated[Text, Field(max_length=2000)] | None
-    source_keys: list[Key] = Field(min_length=1, max_length=10)
+    summary: Annotated[
+        Text,
+        Field(max_length=1000, description="현재 원문에 근거한 한국어 대상·핵심 내용·절차 요약"),
+    ]
+    change_summary: (
+        Annotated[
+            Text,
+            Field(max_length=2000, description="이전 원문과 확인된 변경 비교. 비교 불가는 null"),
+        ]
+        | None
+    )
+    source_keys: list[Key] = Field(
+        min_length=1, max_length=10, description="현재 policy.sources에 있는 근거 키"
+    )
 
 
 class EligibilityCandidate(CandidateModel):
@@ -137,6 +148,8 @@ def validate_grounding(result: SummaryCandidate | TodoCandidate, context: Policy
             result.change_summary is not None or not result.needs_review
         ):
             raise ValueError("previous version missing")
+        if result.change_summary is None and not result.needs_review:
+            raise ValueError("unconfirmed comparison requires review")
         return
     actions = {action.action_key: action for action in result.actions}
     if len(actions) != len(result.actions):

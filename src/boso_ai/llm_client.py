@@ -18,6 +18,7 @@ from uuid import UUID
 from pydantic import ValidationError
 
 from boso_ai.policy_context import PolicyContext, PolicyContextError, prepare_policy_context
+from boso_ai.prompts import SUMMARY_INSTRUCTION
 from boso_ai.results import SummaryCandidate, TodoCandidate, validate_grounding
 
 Task = Literal["summary", "todos"]
@@ -196,7 +197,7 @@ class GeminiClient:
                     "parts": [
                         {
                             "text": (
-                                _SYSTEM_INSTRUCTION
+                                (SUMMARY_INSTRUCTION if task == "summary" else _SYSTEM_INSTRUCTION)
                                 + f"작업: {task}. 반환 JSON의 모든 필수 필드를 지키세요."
                             )
                         }
