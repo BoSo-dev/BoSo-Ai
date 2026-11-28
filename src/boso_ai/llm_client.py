@@ -134,6 +134,39 @@ def _retry_after(headers) -> float:
     return 0
 
 
+def _generation_schema(task: Task):
+    # 제공자 제약 컴파일의 상태 폭증을 피한다. 실제 길이·범위·패턴 검사는
+    # 응답 수신 후 기존 Pydantic 모델과 근거 검증에서 그대로 수행한다.
+    constraints = {
+        "title",
+        "minItems",
+        "maxItems",
+        "minLength",
+        "maxLength",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "pattern",
+        "format",
+    }
+
+    def simplify(value):
+        if isinstance(value, dict):
+            return {
+                key: {name: simplify(schema) for name, schema in item.items()}
+                if key in {"properties", "$defs"}
+                else simplify(item)
+                for key, item in value.items()
+                if key not in constraints
+            }
+        if isinstance(value, list):
+            return [simplify(item) for item in value]
+        return value
+
+    return simplify(_MODELS[task].model_json_schema())
+
+
 def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
     if len(raw) > _LIMIT:
         raise ValueError("response too large")
@@ -161,6 +194,17 @@ def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
     result = _MODELS[task].model_validate(_json("".join(chunks)))
     if task == "chat":
         return ground_chat_reply(result, context)
+    if task == "summary" and context.policy.is_example and not result.needs_review:
+        # 가상 자료 여부는 모델 추론이 아닌 검증된 입력 메타데이터로 보장한다.
+        result = SummaryCandidate.model_validate(
+            {
+                **result.model_dump(),
+                "needs_review": True,
+                "review_reasons": [
+                    "가상 자료이므로 실제 정책에 사용하기 전 별도 검수가 필요합니다."
+                ],
+            }
+        )
     validate_grounding(result, context)
     return result
 
@@ -221,7 +265,7 @@ class GeminiClient:
                     "candidateCount": 1,
                     "maxOutputTokens": self.settings.max_output_tokens,
                     "responseMimeType": "application/json",
-                    "responseJsonSchema": _MODELS[task].model_json_schema(),
+                    "responseJsonSchema": _generation_schema(task),
                 },
             }
             encoded = json.dumps(body, ensure_ascii=False, allow_nan=False).encode("utf-8")

@@ -328,6 +328,30 @@ def test_first_version_cannot_invent_change(payload, summary, make_client):
         client.generate(context, task="summary", allow_examples=True)
 
 
+def test_example_review_is_enforced_without_changing_summary(context, summary, make_client):
+    summary.update(needs_review=False, review_reasons=[])
+    client, _ = make_client([response(summary)])
+    result = client.generate(context, task="summary", allow_examples=True)
+    assert result.needs_review and result.review_reasons
+    assert result.summary == summary["summary"]
+    assert result.change_summary == summary["change_summary"]
+    assert result.source_keys == summary["source_keys"]
+
+
+def test_simplified_todo_schema_keeps_runtime_limits(context, todos, make_client):
+    todos["actions"] *= 31
+    client, opener = make_client([response(todos)])
+    with pytest.raises(LLMError) as problem:
+        client.generate(context, task="todos", allow_examples=True)
+    assert problem.value.code == "LLM_INVALID_RESPONSE"
+    schema = json.loads(opener.calls[0][0].data)["generationConfig"]["responseJsonSchema"]
+    assert "maxItems" not in schema["properties"]["actions"]
+    assert schema["properties"]["actions"]["items"]["$ref"]
+    action_schema = schema["$defs"]["ActionCandidate"]
+    assert set(action_schema["required"]) <= set(action_schema["properties"])
+    assert action_schema["properties"]["title"]["type"] == "string"
+
+
 @pytest.mark.parametrize(
     "case",
     [
