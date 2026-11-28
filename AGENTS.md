@@ -1,7 +1,7 @@
 # BoSo AI 작업 지침
 
 - 이 레포는 정책 요약, To-Do 후보 추출, 정책 기반 챗봇을 구현한다. 인증·DB 저장·최종 적용 판단·완료 처리는 백엔드 책임이다.
-- 담당과 순서는 `docs/AI_BRANCH_PLAN.md`를 참고한다. 홍다보미는 요약, 강미소는 챗봇, To-Do는 공동 개발한다.
+- 홍다보미는 요약, 강미소는 챗봇, To-Do는 공동 개발한다.
 - Python 3.12 이상, `src/boso_ai` 패키지 구조를 사용한다. LLM 제공자와 서버 프레임워크는 아직 미정이다.
 - 가상환경에서 `python -m pip install -e ".[dev]"`로 설치한다.
 - 코드 변경 후 `python -m ruff check .`, `python -m ruff format --check .`, `python -m pytest`를 실행한다. 문서만 바뀌면 코드 검사는 생략 가능하다.
