@@ -15,3 +15,4 @@ dist/
 .vscode/
 *.log
 docs/AI_BRANCH_PLAN.md
+.local/ai-evaluation/

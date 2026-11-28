@@ -96,7 +96,7 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 ../BoSo-server/.venv/Scripts/python -m pytest tests/test_server_contracts.py -q --basetemp=.venv/pytest-server-contracts
 ```
 
-형제 서버는 테스트가 읽기만 하며 pyc도 작성하지 않는다. 검토용 서버 wrapper를 메모리에 로드해 실제 스키마·서비스·FastAPI에 연결한다. 모델 HTTP는 대역이며 새 Gemini 호출을 하지 않고, 테스트 DB는 AI 작업 폴더 아래 임시 SQLite만 사용한다. HTTP 검증은 인증된 사용자 의존성을 주입하므로 JWT 발급/인증 자체의 통합 테스트는 아니다.
+형제 서버는 테스트가 읽기만 하며 pyc도 작성하지 않는다. 7번부터는 검토용 wrapper로 교체하지 않고 서버에 적용된 실제 client.generate를 사용한다. 따라서 서버 PR #11 적용 이후의 코드를 지정해야 한다. 모델 HTTP는 대역이며 새 Gemini 호출을 하지 않고, 테스트 DB는 AI 작업 폴더 아래 임시 SQLite만 사용한다. HTTP 검증은 인증된 사용자 의존성을 주입하므로 JWT 발급/인증 자체의 통합 테스트는 아니다. 최신 검증 커밋과 결과는 [평가 기록](AI_EVALUATION.md)을 따른다.
 
 확인 범위:
 

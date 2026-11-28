@@ -46,6 +46,7 @@ GitHub CI도 같은 검사를 Python 3.12·3.14에서 실행하도록 구성했�
 - [정책 챗봇 사용법·연동 경계](docs/POLICY_CHATBOT.md)
 - [백엔드 연동·서버 적용 검토·검증](docs/BACKEND_INTEGRATION.md)
 - [공통 모델 호출·결과 형식](docs/LLM_CLIENT.md)
+- [회귀 평가·실행 결과·남은 품질 검수](docs/AI_EVALUATION.md)
 - [에이전트 공통 지침](AGENTS.md)
 - [커밋 스킬](.agents/skills/commit/SKILL.md): `$commit` 또는 커밋 요청
 - [PR 스킬](.agents/skills/pr/SKILL.md): `$pr` 또는 PR 작성·생성 요청
