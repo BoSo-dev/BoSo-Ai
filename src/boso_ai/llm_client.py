@@ -66,7 +66,7 @@ class LLMSettings:
             or type(self.max_attempts) is not int
             or not 1 <= self.max_attempts <= 3
             or type(self.max_output_tokens) is not int
-            or not 256 <= self.max_output_tokens <= 8192
+            or not 128 <= self.max_output_tokens <= 8192
         ):
             raise LLMError("LLM_NOT_CONFIGURED")
         for value, maximum in ((self.timeout_seconds, 120), (self.total_timeout_seconds, 300)):
