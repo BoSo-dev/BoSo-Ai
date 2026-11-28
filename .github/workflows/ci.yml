@@ -24,3 +24,12 @@ jobs:
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m pytest
+      - name: Build and install release wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+      - name: Check installed package outside repository
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -c "from boso_ai.backend import analyze_policy, generate_chat_reply"
+          python -m boso_ai
