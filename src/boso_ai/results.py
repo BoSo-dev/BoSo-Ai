@@ -60,12 +60,12 @@ class SummaryCandidate(ReviewCandidate):
 
 
 class EligibilityCandidate(CandidateModel):
-    age_min: int | None = Field(ge=0, le=130)
-    age_max: int | None = Field(ge=0, le=130)
+    age_min: int | None = Field(ge=0, le=150)
+    age_max: int | None = Field(ge=0, le=150)
     region_codes: list[Region] = Field(max_length=17)
     transport_cards: list[Literal["k_pass", "climate_card"]] = Field(max_length=2)
     transport_modes: list[Literal["bus", "subway"]] = Field(max_length=2)
-    additional_requirements: list[Text] = Field(max_length=30)
+    additional_requirements: list[Text] = Field(max_length=20)
     requires_confirmation: bool
 
     @model_validator(mode="after")

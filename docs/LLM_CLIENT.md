@@ -36,7 +36,7 @@ todos = client.generate(context, task="todos")
 
 - `SummaryCandidate`: summary(1~1000자), change_summary(null 또는 1~2000자), source_keys(현재 출처 키 1~10개), needs_review, review_reasons. 이전 자료가 없으면 change_summary=null이고 검토가 필요하다.
 - `TodoCandidate`: eligibility, actions(최대 30개), evidence(최대 90개), needs_review, review_reasons. 각 행동의 키·제목·설명·due_date·url을 모두 반환해야 하며 미확인 날짜/URL은 null이다. 행동이 없으면 actions/evidence는 빈 배열이다.
-- `EligibilityCandidate`: 나이 범위·허용 지역/카드/수단 코드·추가 조건·requires_confirmation. `other_or_none`은 적격 근거가 아니므로 거부한다. 상충 나이·중복 조건·추가 조건 또는 기후동행카드의 확인 누락을 거부한다. 아무 조건도 추출하지 못한 빈 결과를 자동 적격으로 취급하지 않는다.
+- `EligibilityCandidate`: 나이 범위·허용 지역/카드/수단 코드·추가 조건·requires_confirmation. 백엔드와 동일하게 나이는 0~150, 추가 조건은 최대 20개다. `other_or_none`은 적격 근거가 아니므로 거부한다. 상충 나이·중복 조건·추가 조건 또는 기후동행카드의 확인 누락을 거부한다. 아무 조건도 추출하지 못한 빈 결과를 자동 적격으로 취급하지 않는다.
 - 각 행동에는 현재 정책 content에 그대로 존재하는 인용과 유효한 action_key/source_key가 필요하다. 기한은 해당 인용에 ISO 날짜로 명시된 경우만 허용한다. 예를 들어 원문이 ‘12월 말’뿐이면 연도를 추정하지 않고 null로 남겨야 한다.
 - 행동 URL은 입력 sources.url 중에서만 허용한다. 본문에 다른 신청 URL이 있으면 이 단계에서 새 URL로 반환하지 않고 검토한다. 다른 URL을 지원하는 확장은 검수된 링크 입력 규격과 함께 후속 단계에서 진행한다.
 - 가상 자료는 needs_review=true이며, 플래그와 검토 사유는 일치해야 한다.
@@ -82,7 +82,7 @@ todos = client.generate(context, task="todos")
 .venv\Scripts\python -m boso_ai --input tests/fixtures/policy_context.example.json --task todos --allow-examples --live
 ```
 
-이는 공식 정책이 아닌 직접 작성한 가상 자료다. 실제 검수된 스냅샷 JSON은 위 명령의 입력 경로를 바꾸고 `--allow-examples`를 생략한다. 결과는 검수용 JSON으로 stdout에 출력하며 파일이나 DB에 자동 저장하지 않는다. CLI의 실제 호출 결과를 공유할 때 정책 이용 조건을 확인한다.
+이는 공식 정책이 아닌 직접 작성한 가상 자료다. 실제 검수된 스냅샷 JSON은 위 명령의 입력 경로를 바꾸고 `--allow-examples`를 생략한다. 결과는 검수용 JSON으로 stdout에 출력하며 파일이나 DB에 자동 저장하지 않는다. 표준 출력·오류는 리디렉션 및 cp1252 환경에서도 UTF-8을 사용한다. CLI의 실제 호출 결과를 공유할 때 정책 이용 조건을 확인한다.
 
 기본 pytest는 외부 모델을 호출하지 않는다. 기존 정책 원문을 준비 모듈 → 요청 JSON → 응답 형식/근거 검사까지 대역으로 확인하고, 시간 초과·재시도·차단·잘린 응답·없는 출처/기한을 검사한다. 현재 환경에는 키·모델과 공식 원문이 없어 실제 Gemini 호출 및 공식 정책 품질 검증은 수행하지 않았다.
 

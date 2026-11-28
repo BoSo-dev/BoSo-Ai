@@ -387,6 +387,35 @@ def test_explicit_deadline_and_input_url_are_preserved(payload, todos, make_clie
     assert result.actions[0].url == context.policy.sources[0].url
 
 
+@pytest.mark.parametrize("field", ["age_min", "age_max"])
+@pytest.mark.parametrize(
+    "age,valid", [(0, True), (130, True), (131, True), (150, True), (-1, False), (151, False)]
+)
+def test_age_boundaries_match_backend(field, age, valid, context, todos, make_client):
+    todos["eligibility"][field] = age
+    client, _ = make_client([response(todos)])
+    if valid:
+        result = client.generate(context, task="todos", allow_examples=True)
+        assert getattr(result.eligibility, field) == age
+    else:
+        with pytest.raises(LLMError) as problem:
+            client.generate(context, task="todos", allow_examples=True)
+        assert problem.value.code == "LLM_INVALID_RESPONSE"
+
+
+@pytest.mark.parametrize("count", [20, 21])
+def test_additional_requirement_limit_matches_backend(count, context, todos, make_client):
+    todos["eligibility"]["additional_requirements"] = [f"확인할 조건 {n}" for n in range(count)]
+    client, _ = make_client([response(todos)])
+    if count == 20:
+        result = client.generate(context, task="todos", allow_examples=True)
+        assert len(result.eligibility.additional_requirements) == 20
+    else:
+        with pytest.raises(LLMError) as problem:
+            client.generate(context, task="todos", allow_examples=True)
+        assert problem.value.code == "LLM_INVALID_RESPONSE"
+
+
 @pytest.mark.parametrize(
     "override",
     [
@@ -408,12 +437,43 @@ def test_invalid_settings_are_redacted(override):
 
 
 def test_cli_input_check_is_offline_and_live_requires_settings(monkeypatch):
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252:strict")
+    monkeypatch.setenv("PYTHONUTF8", "0")
     for name in ("GEMINI_API_KEY", "GEMINI_MODEL"):
         monkeypatch.delenv(name, raising=False)
     path = Path(__file__).parent / "fixtures/policy_context.example.json"
     command = [sys.executable, "-m", "boso_ai", "--input", str(path), "--allow-examples"]
     offline = subprocess.run(command, capture_output=True, check=False)
     assert offline.returncode == 0, offline.stderr
+    assert "정책 입력 검증 완료" in offline.stdout.decode("utf-8")
+    assert offline.stderr == b""
     live = subprocess.run([*command, "--live"], capture_output=True, check=False)
     assert live.returncode == 1
     assert b"LLM_NOT_CONFIGURED" in live.stderr
+    assert "모델 설정을 확인하세요." in live.stderr.decode("utf-8")
+    assert b"LLM_INVALID_INPUT" not in live.stderr
+
+
+def test_cli_model_json_stays_utf8_under_cp1252(monkeypatch, summary):
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252:strict")
+    monkeypatch.setenv("PYTHONUTF8", "0")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-test")
+    summary["summary"] = "정책 확인 안내 🚌"
+    script = (
+        "from unittest.mock import patch\n"
+        "from boso_ai.__main__ import main\n"
+        "from boso_ai.results import SummaryCandidate\n"
+        f"result = SummaryCandidate.model_validate_json({json.dumps(json.dumps(summary))})\n"
+        "with patch('boso_ai.__main__.GeminiClient.generate', return_value=result):\n"
+        "    raise SystemExit(main())\n"
+    )
+    path = Path(__file__).parent / "fixtures/policy_context.example.json"
+    result = subprocess.run(
+        [sys.executable, "-c", script, "--input", str(path), "--allow-examples", "--live"],
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout.decode("utf-8"))["summary"] == summary["summary"]
+    assert result.stderr == b""
