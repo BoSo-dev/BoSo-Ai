@@ -1,0 +1,14 @@
+3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]
+Windows-11-10.0.26200-SP0
+pydantic==2.14.4
+jsonschema==4.26.0
+pytest==9.0.2
+ruff==0.14.7
+fastapi==0.143.1
+SQLAlchemy==2.0.54
+alembic==1.20.0
+pydantic-settings==2.16.0
+PyJWT==2.15.1
+argon2-cffi==25.1.0
+email-validator==2.4.0
+httpx2==2.13.1

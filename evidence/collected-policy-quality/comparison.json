@@ -1,0 +1,746 @@
+{
+  "cohort": "same synthetic 12 + real raw 6; one analysis per case; all failures included",
+  "before": {
+    "planned_analyses": 18,
+    "completed_analyses": 18,
+    "complete": true,
+    "status_counts": {
+      "partial": 11,
+      "success": 2,
+      "failed": 5
+    },
+    "success_rate": 0.1111111111111111,
+    "partial_rate": 0.6111111111111112,
+    "failed_rate": 0.2777777777777778,
+    "summary_success_rate": 0.7222222222222222,
+    "extraction_success_rate": 0.1111111111111111,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.7777777777777778,
+    "evidence_validation_pass_rate": 0.4166666666666667,
+    "quote_exactness": 0.9683544303797469,
+    "quoted_items": 158,
+    "parseable_evidence_tasks": 28,
+    "usable_expectation_pass_rate": 0.0967741935483871,
+    "raw_expectation_pass_rate": 0.8870967741935484,
+    "expectation_criteria": 62,
+    "mean_analysis_seconds": 11.23023888888889,
+    "api_requests": 36,
+    "requests_with_token_usage": 34,
+    "tokens_observed": {
+      "promptTokenCount": 65302,
+      "candidatesTokenCount": 30926,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 96228
+    },
+    "failure_reasons": {
+      "missing coverage": 5,
+      "no_parseable_response": 4,
+      "action evidence": 2,
+      "pointer": 2,
+      "unsupported number": 1,
+      "schema_invalid": 4,
+      "quote": 2,
+      "condition code": 1
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 28,
+    "resolvable_target_rate": 0.7777777777777778,
+    "target_and_benefit_criteria": {
+      "passed": 4,
+      "total": 30,
+      "rate": 0.13333333333333333
+    },
+    "action_criteria": {
+      "passed": 2,
+      "total": 21,
+      "rate": 0.09523809523809523
+    }
+  },
+  "after": {
+    "planned_analyses": 18,
+    "completed_analyses": 18,
+    "complete": true,
+    "status_counts": {
+      "success": 9,
+      "partial": 8,
+      "failed": 1
+    },
+    "success_rate": 0.5,
+    "partial_rate": 0.4444444444444444,
+    "failed_rate": 0.05555555555555555,
+    "summary_success_rate": 0.9444444444444444,
+    "extraction_success_rate": 0.5,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.9166666666666666,
+    "evidence_validation_pass_rate": 0.7222222222222222,
+    "quote_exactness": 0.994413407821229,
+    "quoted_items": 179,
+    "parseable_evidence_tasks": 33,
+    "usable_expectation_pass_rate": 0.45161290322580644,
+    "raw_expectation_pass_rate": 0.7903225806451613,
+    "expectation_criteria": 62,
+    "mean_analysis_seconds": 7.531838888888889,
+    "api_requests": 36,
+    "requests_with_token_usage": 35,
+    "tokens_observed": {
+      "promptTokenCount": 97135,
+      "candidatesTokenCount": 32831,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 129966
+    },
+    "failure_reasons": {
+      "action evidence": 3,
+      "unsupported number": 1,
+      "no_parseable_response": 3,
+      "quote": 1,
+      "condition code": 2
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 33,
+    "resolvable_target_rate": 0.9166666666666666,
+    "target_and_benefit_criteria": {
+      "passed": 14,
+      "total": 30,
+      "rate": 0.4666666666666667
+    },
+    "action_criteria": {
+      "passed": 9,
+      "total": 21,
+      "rate": 0.42857142857142855
+    }
+  },
+  "synthetic_before": {
+    "planned_analyses": 12,
+    "completed_analyses": 12,
+    "complete": true,
+    "status_counts": {
+      "partial": 8,
+      "success": 2,
+      "failed": 2
+    },
+    "success_rate": 0.16666666666666666,
+    "partial_rate": 0.6666666666666666,
+    "failed_rate": 0.16666666666666666,
+    "summary_success_rate": 0.8333333333333334,
+    "extraction_success_rate": 0.16666666666666666,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.875,
+    "evidence_validation_pass_rate": 0.5,
+    "quote_exactness": 0.9836065573770492,
+    "quoted_items": 122,
+    "parseable_evidence_tasks": 21,
+    "usable_expectation_pass_rate": 0.16216216216216217,
+    "raw_expectation_pass_rate": 0.8648648648648649,
+    "expectation_criteria": 37,
+    "mean_analysis_seconds": 12.485608333333333,
+    "api_requests": 24,
+    "requests_with_token_usage": 23,
+    "tokens_observed": {
+      "promptTokenCount": 33700,
+      "candidatesTokenCount": 19173,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 52873
+    },
+    "failure_reasons": {
+      "missing coverage": 5,
+      "no_parseable_response": 3,
+      "action evidence": 2,
+      "pointer": 2
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 21,
+    "resolvable_target_rate": 0.875,
+    "target_and_benefit_criteria": {
+      "passed": 4,
+      "total": 18,
+      "rate": 0.2222222222222222
+    },
+    "action_criteria": {
+      "passed": 2,
+      "total": 12,
+      "rate": 0.16666666666666666
+    }
+  },
+  "synthetic_after": {
+    "planned_analyses": 12,
+    "completed_analyses": 12,
+    "complete": true,
+    "status_counts": {
+      "success": 9,
+      "partial": 3
+    },
+    "success_rate": 0.75,
+    "partial_rate": 0.25,
+    "failed_rate": 0.0,
+    "summary_success_rate": 1.0,
+    "extraction_success_rate": 0.75,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 1.0,
+    "evidence_validation_pass_rate": 0.875,
+    "quote_exactness": 1.0,
+    "quoted_items": 141,
+    "parseable_evidence_tasks": 24,
+    "usable_expectation_pass_rate": 0.7567567567567568,
+    "raw_expectation_pass_rate": 0.9459459459459459,
+    "expectation_criteria": 37,
+    "mean_analysis_seconds": 6.840941666666667,
+    "api_requests": 24,
+    "requests_with_token_usage": 24,
+    "tokens_observed": {
+      "promptTokenCount": 52892,
+      "candidatesTokenCount": 17696,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 70588
+    },
+    "failure_reasons": {
+      "action evidence": 3
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 24,
+    "resolvable_target_rate": 1.0,
+    "target_and_benefit_criteria": {
+      "passed": 14,
+      "total": 18,
+      "rate": 0.7777777777777778
+    },
+    "action_criteria": {
+      "passed": 9,
+      "total": 12,
+      "rate": 0.75
+    }
+  },
+  "real_before": {
+    "planned_analyses": 6,
+    "completed_analyses": 6,
+    "complete": true,
+    "status_counts": {
+      "partial": 3,
+      "failed": 3
+    },
+    "success_rate": 0.0,
+    "partial_rate": 0.5,
+    "failed_rate": 0.5,
+    "summary_success_rate": 0.5,
+    "extraction_success_rate": 0.0,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.5833333333333334,
+    "evidence_validation_pass_rate": 0.25,
+    "quote_exactness": 0.9166666666666666,
+    "quoted_items": 36,
+    "parseable_evidence_tasks": 7,
+    "usable_expectation_pass_rate": 0.0,
+    "raw_expectation_pass_rate": 0.92,
+    "expectation_criteria": 25,
+    "mean_analysis_seconds": 8.7195,
+    "api_requests": 12,
+    "requests_with_token_usage": 11,
+    "tokens_observed": {
+      "promptTokenCount": 31602,
+      "candidatesTokenCount": 11753,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 43355
+    },
+    "failure_reasons": {
+      "unsupported number": 1,
+      "schema_invalid": 4,
+      "quote": 2,
+      "condition code": 1,
+      "no_parseable_response": 1
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 7,
+    "resolvable_target_rate": 0.5833333333333334,
+    "target_and_benefit_criteria": {
+      "passed": 0,
+      "total": 12,
+      "rate": 0.0
+    },
+    "action_criteria": {
+      "passed": 0,
+      "total": 9,
+      "rate": 0.0
+    }
+  },
+  "real_after": {
+    "planned_analyses": 6,
+    "completed_analyses": 6,
+    "complete": true,
+    "status_counts": {
+      "partial": 5,
+      "failed": 1
+    },
+    "success_rate": 0.0,
+    "partial_rate": 0.8333333333333334,
+    "failed_rate": 0.16666666666666666,
+    "summary_success_rate": 0.8333333333333334,
+    "extraction_success_rate": 0.0,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.75,
+    "evidence_validation_pass_rate": 0.4166666666666667,
+    "quote_exactness": 0.9736842105263158,
+    "quoted_items": 38,
+    "parseable_evidence_tasks": 9,
+    "usable_expectation_pass_rate": 0.0,
+    "raw_expectation_pass_rate": 0.56,
+    "expectation_criteria": 25,
+    "mean_analysis_seconds": 8.913633333333333,
+    "api_requests": 12,
+    "requests_with_token_usage": 11,
+    "tokens_observed": {
+      "promptTokenCount": 44243,
+      "candidatesTokenCount": 15135,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 59378
+    },
+    "failure_reasons": {
+      "unsupported number": 1,
+      "no_parseable_response": 3,
+      "quote": 1,
+      "condition code": 2
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric",
+    "resolvable_target_tasks": 9,
+    "resolvable_target_rate": 0.75,
+    "target_and_benefit_criteria": {
+      "passed": 0,
+      "total": 12,
+      "rate": 0.0
+    },
+    "action_criteria": {
+      "passed": 0,
+      "total": 9,
+      "rate": 0.0
+    }
+  },
+  "all_runs": {
+    "after-final-30s.json": {
+      "planned_analyses": 24,
+      "completed_analyses": 24,
+      "complete": true,
+      "status_counts": {
+        "partial": 10,
+        "failed": 5,
+        "success": 9
+      },
+      "success_rate": 0.375,
+      "partial_rate": 0.4166666666666667,
+      "failed_rate": 0.20833333333333334,
+      "summary_success_rate": 0.75,
+      "extraction_success_rate": 0.4166666666666667,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.7916666666666666,
+      "evidence_validation_pass_rate": 0.5833333333333334,
+      "quote_exactness": 1.0,
+      "quoted_items": 219,
+      "parseable_evidence_tasks": 38,
+      "usable_expectation_pass_rate": 0.3783783783783784,
+      "raw_expectation_pass_rate": 0.9324324324324325,
+      "expectation_criteria": 74,
+      "mean_analysis_seconds": 5.93505,
+      "api_requests": 48,
+      "requests_with_token_usage": 41,
+      "tokens_observed": {
+        "promptTokenCount": 83621,
+        "candidatesTokenCount": 31400,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 115021
+      },
+      "failure_reasons": {
+        "action evidence": 6,
+        "no_parseable_response": 10,
+        "ValidationError": 3,
+        "missing coverage": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "after-real-30s.json": {
+      "planned_analyses": 6,
+      "completed_analyses": 6,
+      "complete": true,
+      "status_counts": {
+        "partial": 5,
+        "failed": 1
+      },
+      "success_rate": 0.0,
+      "partial_rate": 0.8333333333333334,
+      "failed_rate": 0.16666666666666666,
+      "summary_success_rate": 0.8333333333333334,
+      "extraction_success_rate": 0.0,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 1.0,
+      "evidence_validation_pass_rate": 0.4166666666666667,
+      "quote_exactness": 0.9259259259259259,
+      "quoted_items": 54,
+      "parseable_evidence_tasks": 12,
+      "usable_expectation_pass_rate": 0.0,
+      "raw_expectation_pass_rate": 0.92,
+      "expectation_criteria": 25,
+      "mean_analysis_seconds": 8.249716666666666,
+      "api_requests": 12,
+      "requests_with_token_usage": 12,
+      "tokens_observed": {
+        "promptTokenCount": 47486,
+        "candidatesTokenCount": 10547,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 58033
+      },
+      "failure_reasons": {
+        "quote": 3,
+        "ValidationError": 3,
+        "condition code": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "after.json": {
+      "planned_analyses": 24,
+      "completed_analyses": 24,
+      "complete": true,
+      "status_counts": {
+        "success": 8,
+        "partial": 16
+      },
+      "success_rate": 0.3333333333333333,
+      "partial_rate": 0.6666666666666666,
+      "failed_rate": 0.0,
+      "summary_success_rate": 1.0,
+      "extraction_success_rate": 0.3333333333333333,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.7708333333333334,
+      "evidence_validation_pass_rate": 0.6666666666666666,
+      "quote_exactness": 1.0,
+      "quoted_items": 209,
+      "parseable_evidence_tasks": 37,
+      "usable_expectation_pass_rate": 0.2972972972972973,
+      "raw_expectation_pass_rate": 0.7837837837837838,
+      "expectation_criteria": 74,
+      "mean_analysis_seconds": 12.199633333333333,
+      "api_requests": 48,
+      "requests_with_token_usage": 45,
+      "tokens_observed": {
+        "promptTokenCount": 85676,
+        "candidatesTokenCount": 31217,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 116893
+      },
+      "failure_reasons": {
+        "no_parseable_response": 11,
+        "action evidence": 3,
+        "deadline": 1,
+        "pointer": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "before-30s.json": {
+      "planned_analyses": 12,
+      "completed_analyses": 12,
+      "complete": true,
+      "status_counts": {
+        "partial": 8,
+        "success": 2,
+        "failed": 2
+      },
+      "success_rate": 0.16666666666666666,
+      "partial_rate": 0.6666666666666666,
+      "failed_rate": 0.16666666666666666,
+      "summary_success_rate": 0.8333333333333334,
+      "extraction_success_rate": 0.16666666666666666,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.875,
+      "evidence_validation_pass_rate": 0.5,
+      "quote_exactness": 0.9836065573770492,
+      "quoted_items": 122,
+      "parseable_evidence_tasks": 21,
+      "usable_expectation_pass_rate": 0.16216216216216217,
+      "raw_expectation_pass_rate": 0.8648648648648649,
+      "expectation_criteria": 37,
+      "mean_analysis_seconds": 12.485608333333333,
+      "api_requests": 24,
+      "requests_with_token_usage": 23,
+      "tokens_observed": {
+        "promptTokenCount": 33700,
+        "candidatesTokenCount": 19173,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 52873
+      },
+      "failure_reasons": {
+        "missing coverage": 5,
+        "no_parseable_response": 3,
+        "action evidence": 2,
+        "pointer": 2
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "before-real-30s.json": {
+      "planned_analyses": 6,
+      "completed_analyses": 6,
+      "complete": true,
+      "status_counts": {
+        "partial": 3,
+        "failed": 3
+      },
+      "success_rate": 0.0,
+      "partial_rate": 0.5,
+      "failed_rate": 0.5,
+      "summary_success_rate": 0.5,
+      "extraction_success_rate": 0.0,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.5833333333333334,
+      "evidence_validation_pass_rate": 0.25,
+      "quote_exactness": 0.9166666666666666,
+      "quoted_items": 36,
+      "parseable_evidence_tasks": 7,
+      "usable_expectation_pass_rate": 0.0,
+      "raw_expectation_pass_rate": 0.92,
+      "expectation_criteria": 25,
+      "mean_analysis_seconds": 8.7195,
+      "api_requests": 12,
+      "requests_with_token_usage": 11,
+      "tokens_observed": {
+        "promptTokenCount": 31602,
+        "candidatesTokenCount": 11753,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 43355
+      },
+      "failure_reasons": {
+        "unsupported number": 1,
+        "schema_invalid": 4,
+        "quote": 2,
+        "condition code": 1,
+        "no_parseable_response": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "before.json": {
+      "planned_analyses": 24,
+      "completed_analyses": 24,
+      "complete": true,
+      "status_counts": {
+        "partial": 17,
+        "failed": 5,
+        "success": 2
+      },
+      "success_rate": 0.08333333333333333,
+      "partial_rate": 0.7083333333333334,
+      "failed_rate": 0.20833333333333334,
+      "summary_success_rate": 0.75,
+      "extraction_success_rate": 0.125,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.6041666666666666,
+      "evidence_validation_pass_rate": 0.4375,
+      "quote_exactness": 0.9751552795031055,
+      "quoted_items": 161,
+      "parseable_evidence_tasks": 29,
+      "usable_expectation_pass_rate": 0.10810810810810811,
+      "raw_expectation_pass_rate": 0.28378378378378377,
+      "expectation_criteria": 74,
+      "mean_analysis_seconds": 17.118041666666667,
+      "api_requests": 48,
+      "requests_with_token_usage": 29,
+      "tokens_observed": {
+        "promptTokenCount": 37046,
+        "candidatesTokenCount": 18777,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 55823
+      },
+      "failure_reasons": {
+        "no_parseable_response": 19,
+        "missing coverage": 4,
+        "pointer": 4
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "diagnostic-8192.json": {
+      "planned_analyses": 1,
+      "completed_analyses": 1,
+      "complete": true,
+      "status_counts": {
+        "partial": 1
+      },
+      "success_rate": 0.0,
+      "partial_rate": 1.0,
+      "failed_rate": 0.0,
+      "summary_success_rate": 1.0,
+      "extraction_success_rate": 0.0,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 1.0,
+      "evidence_validation_pass_rate": 0.5,
+      "quote_exactness": 1.0,
+      "quoted_items": 8,
+      "parseable_evidence_tasks": 2,
+      "usable_expectation_pass_rate": 0.0,
+      "raw_expectation_pass_rate": 0.75,
+      "expectation_criteria": 4,
+      "mean_analysis_seconds": 5.2474,
+      "api_requests": 2,
+      "requests_with_token_usage": 2,
+      "tokens_observed": {
+        "promptTokenCount": 7765,
+        "candidatesTokenCount": 1451,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 9216
+      },
+      "failure_reasons": {
+        "ValidationError": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "final-real.json": {
+      "planned_analyses": 6,
+      "completed_analyses": 6,
+      "complete": true,
+      "status_counts": {
+        "partial": 5,
+        "failed": 1
+      },
+      "success_rate": 0.0,
+      "partial_rate": 0.8333333333333334,
+      "failed_rate": 0.16666666666666666,
+      "summary_success_rate": 0.8333333333333334,
+      "extraction_success_rate": 0.0,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.75,
+      "evidence_validation_pass_rate": 0.4166666666666667,
+      "quote_exactness": 0.9736842105263158,
+      "quoted_items": 38,
+      "parseable_evidence_tasks": 9,
+      "usable_expectation_pass_rate": 0.0,
+      "raw_expectation_pass_rate": 0.56,
+      "expectation_criteria": 25,
+      "mean_analysis_seconds": 8.913633333333333,
+      "api_requests": 12,
+      "requests_with_token_usage": 11,
+      "tokens_observed": {
+        "promptTokenCount": 44243,
+        "candidatesTokenCount": 15135,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 59378
+      },
+      "failure_reasons": {
+        "unsupported number": 1,
+        "no_parseable_response": 3,
+        "quote": 1,
+        "condition code": 2
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "final-stability.json": {
+      "planned_analyses": 3,
+      "completed_analyses": 3,
+      "complete": true,
+      "status_counts": {
+        "success": 2,
+        "partial": 1
+      },
+      "success_rate": 0.6666666666666666,
+      "partial_rate": 0.3333333333333333,
+      "failed_rate": 0.0,
+      "summary_success_rate": 1.0,
+      "extraction_success_rate": 0.6666666666666666,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 1.0,
+      "evidence_validation_pass_rate": 0.8333333333333334,
+      "quote_exactness": 1.0,
+      "quoted_items": 51,
+      "parseable_evidence_tasks": 6,
+      "usable_expectation_pass_rate": 0.45454545454545453,
+      "raw_expectation_pass_rate": 0.9090909090909091,
+      "expectation_criteria": 11,
+      "mean_analysis_seconds": 8.9274,
+      "api_requests": 6,
+      "requests_with_token_usage": 6,
+      "tokens_observed": {
+        "promptTokenCount": 13989,
+        "candidatesTokenCount": 6180,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 20169
+      },
+      "failure_reasons": {
+        "missing coverage": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "final-synthetic.json": {
+      "planned_analyses": 12,
+      "completed_analyses": 12,
+      "complete": true,
+      "status_counts": {
+        "success": 9,
+        "partial": 3
+      },
+      "success_rate": 0.75,
+      "partial_rate": 0.25,
+      "failed_rate": 0.0,
+      "summary_success_rate": 1.0,
+      "extraction_success_rate": 0.75,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 1.0,
+      "evidence_validation_pass_rate": 0.875,
+      "quote_exactness": 1.0,
+      "quoted_items": 141,
+      "parseable_evidence_tasks": 24,
+      "usable_expectation_pass_rate": 0.7567567567567568,
+      "raw_expectation_pass_rate": 0.9459459459459459,
+      "expectation_criteria": 37,
+      "mean_analysis_seconds": 6.840941666666667,
+      "api_requests": 24,
+      "requests_with_token_usage": 24,
+      "tokens_observed": {
+        "promptTokenCount": 52892,
+        "candidatesTokenCount": 17696,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 70588
+      },
+      "failure_reasons": {
+        "action evidence": 3
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    },
+    "grammar-pilot.json": {
+      "planned_analyses": 1,
+      "completed_analyses": 1,
+      "complete": true,
+      "status_counts": {
+        "partial": 1
+      },
+      "success_rate": 0.0,
+      "partial_rate": 1.0,
+      "failed_rate": 0.0,
+      "summary_success_rate": 0.0,
+      "extraction_success_rate": 1.0,
+      "wrapper_schema_pass_rate": 1.0,
+      "model_schema_pass_rate": 0.5,
+      "evidence_validation_pass_rate": 0.5,
+      "quote_exactness": 1.0,
+      "quoted_items": 8,
+      "parseable_evidence_tasks": 1,
+      "usable_expectation_pass_rate": 1.0,
+      "raw_expectation_pass_rate": 1.0,
+      "expectation_criteria": 4,
+      "mean_analysis_seconds": 17.9797,
+      "api_requests": 2,
+      "requests_with_token_usage": 1,
+      "tokens_observed": {
+        "promptTokenCount": 2739,
+        "candidatesTokenCount": 844,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 3583
+      },
+      "failure_reasons": {
+        "no_parseable_response": 1
+      },
+      "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+    }
+  },
+  "all_runs_http_status": {
+    "200": 205,
+    "503": 10,
+    "429": 6,
+    "None": 17
+  },
+  "all_runs_finish_reasons": {
+    "STOP": 203,
+    "MAX_TOKENS": 2
+  },
+  "total_recorded_requests": 238,
+  "manual_semantic_accuracy": "See REVIEW.md; expectations do not measure full semantic accuracy."
+}

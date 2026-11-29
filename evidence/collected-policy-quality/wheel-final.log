@@ -1,0 +1,13 @@
+Processing c:\users\miso3\onedrive\바탕 화면\aimini\boso-ai
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: boso-ai
+  Building wheel for boso-ai (pyproject.toml): started
+  Building wheel for boso-ai (pyproject.toml): finished with status 'done'
+  Created wheel for boso-ai: filename=boso_ai-0.1.0-py3-none-any.whl size=40956 sha256=74e5e2e74862426d189ab5003725db8e4d7b93f9b3846c6fad48d0f266c92e20
+  Stored in directory: c:\users\miso3\appdata\local\pip\cache\wheels\60\9b\85\a9e36506d5806952f0377f3dbc404eb82b261b3a7c31df1a22
+Successfully built boso-ai

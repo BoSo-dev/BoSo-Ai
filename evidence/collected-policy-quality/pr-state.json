@@ -1,0 +1,11 @@
+﻿{
+    "number":  13,
+    "state":  "open",
+    "draft":  false,
+    "merged":  false,
+    "merged_at":  null,
+    "head":  "feat/collected-policy-analysis",
+    "head_sha":  "49c6e08379e23c41e8e1da56ac8f1c1408c51620",
+    "base":  "develop",
+    "url":  "https://github.com/BoSo-dev/BoSo-Ai/pull/13"
+}
