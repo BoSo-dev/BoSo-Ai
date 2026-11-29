@@ -203,6 +203,65 @@ def _response_json(raw: bytes):
     return _json("".join(chunks))
 
 
+def _structured_generation_schema(schema, payload):
+    """미검수 응답의 생성 문법만 좁힌다. 수신 응답·공유 검증 Schema는 수정하지 않는다."""
+    generated = _simplify_schema(schema)
+    definitions = generated.get("$defs", {})
+    if "evidence" not in definitions:
+        return generated
+    from boso_ai.collected_validation import leaves, safe_url
+
+    properties = definitions["evidence"]["properties"]
+    paths = sorted(
+        {
+            path
+            for side in ("before", "after")
+            for path, value in leaves(payload.get(side))
+            if isinstance(value, str) and len(path) <= 512
+        }
+    )
+    if paths:
+        properties["field_path"]["enum"] = paths
+    targets = ["/summary", "/change_summary", "/additional_checks"]
+    if "extraction_data" in definitions:
+        targets = [
+            "/target_description",
+            "/eligibility",
+            "/benefits",
+            "/application_method",
+            "/additional_checks",
+        ]
+        for period in ("effective_period", "application_period"):
+            targets.extend([f"/{period}", f"/{period}/start_date", f"/{period}/end_date"])
+        for i in range(schema["$defs"]["extraction_data"]["properties"]["actions"]["maxItems"]):
+            targets.extend([f"/actions/{i}", f"/actions/{i}/due_date", f"/actions/{i}/url"])
+        targets.extend(
+            path
+            for i in range(schema["$defs"]["extraction_data"]["properties"]["changes"]["maxItems"])
+            for path in (
+                f"/changes/{i}",
+                f"/changes/{i}/before",
+                f"/changes/{i}/after",
+                f"/changes/{i}/description",
+            )
+        )
+        urls = sorted(
+            {
+                value
+                for _, value in leaves(payload.get("after"))
+                if isinstance(value, str) and safe_url(value)
+            }
+        )
+        definitions["action"]["properties"]["url"] = (
+            {"anyOf": [{"type": "string", "enum": urls}, {"type": "null"}]}
+            if urls
+            else {"type": "null"}
+        )
+    properties["targets"]["minItems"] = 1
+    properties["targets"]["items"]["enum"] = targets
+    return generated
+
+
 def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
     result = _MODELS[task].model_validate(_response_json(raw))
     if task == "chat":
@@ -302,7 +361,7 @@ class GeminiClient:
                 "candidateCount": 1,
                 "maxOutputTokens": self.settings.max_output_tokens,
                 "responseMimeType": "application/json",
-                "responseJsonSchema": _simplify_schema(schema),
+                "responseJsonSchema": _structured_generation_schema(schema, payload),
             },
         }
         encoded = json.dumps(body, ensure_ascii=False, allow_nan=False).encode("utf-8")

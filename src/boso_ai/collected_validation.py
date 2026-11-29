@@ -37,6 +37,26 @@ def task_schema(task):
     for key in ("source_key", "source_url"):
         evidence["properties"].pop(key)
         evidence["required"].remove(key)
+    evidence["properties"]["field_path"]["description"] = (
+        "원문 source_paths의 JSON Pointer를 그대로 사용한다. targets와는 별개의 좌표다."
+    )
+    evidence["properties"]["targets"]["description"] = (
+        "data 내부 사실 필드 경로. /data 접두사는 금지한다. "
+        "현재 사실은 after, 비교는 before/after를 각각 연결하고 날짜·URL의 정확한 leaf를 포함한다."
+    )
+    if task == "extraction":
+        for field in (
+            "target_description",
+            "eligibility",
+            "benefits",
+            "effective_period",
+            "application_period",
+            "application_method",
+        ):
+            definitions["extraction_data"]["properties"][field]["description"] = (
+                f"값이 있으면 after 인용의 targets에 /{field}를 포함한다. "
+                "기간 날짜는 정확한 start_date/end_date leaf target도 별도로 포함한다."
+            )
     return {
         "type": "object",
         "additionalProperties": False,

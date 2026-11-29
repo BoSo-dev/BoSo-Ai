@@ -1,0 +1,32 @@
+{
+  "base_commit": "49c6e08379e23c41e8e1da56ac8f1c1408c51620",
+  "branch": "feat/collected-policy-analysis",
+  "checks": {
+    "validate_evidence": true,
+    "pointer": true,
+    "leaves": true,
+    "safe_url": true,
+    "receiver_constraints_identical": true,
+    "public_signature_identical": true,
+    "shared_schema_identical": true,
+    "old_evidence_preserved": true
+  },
+  "old_evidence_files": 10,
+  "final_source_sha256": {
+    "backend.py": "cdf31e84b5f919327d392dcc217aefcea108ff0347f291337c3f3a4af76698a8",
+    "chatbot.py": "2f28a8f6e821ffe9d1d913ab3302edcc613a5483d21c4eb08a42d412ea11de2d",
+    "chat_context.py": "d6d7cc38692bfe82a3abc664cac16059a64c2cf5ea9bd9c2ab59e9f9947f07e9",
+    "collected_analysis.py": "d9dc94172bba1e2df90ede987a2848ec82c09f3c89f1c0bbc91861314a72cc3f",
+    "collected_context.py": "94f0c266dc70927a2778deee74bc9840abc2c6146026bd386d05a7dcefb61730",
+    "collected_validation.py": "f504a4d60f356ea0b1a4d8ec68d944d6e3e65b79b9fa2da991ca98750778e43f",
+    "llm_client.py": "c4b106884016e1cbfd166c534e6ab5f78fe83cdfb2abfcb63b1f51daef3baaf7",
+    "policy_context.py": "93ebd918593e276e0de2abbedb9e8666d995bdb2c1c6b75ea3ee79a7e65bd6ec",
+    "prompts.py": "d0e77ba0bc818f2fa541e0197c21d5f44655a946e1d7823b29f5aa4b8e42c6a7",
+    "results.py": "9e256089273efd094af0a11cfcf465181d70f0983c369feaa2e466fca0481873",
+    "summary.py": "2ca69a25229d457197c3e8263dc13509ccebfd27d2283d88bc0252b3b52c5761",
+    "todos.py": "73ff3ac1de5b466b49bec4181509d49ed88a4893e19dec2e84f78bb044175767",
+    "__init__.py": "fd8010731c3957475ef56de2475314a5dc64cb421bf020c252f0ac3b89f57d2d",
+    "__main__.py": "38c8b1dffda63df159f66f8ccc4b14ac2fb963da395c0f920dbb76e811ae12be"
+  },
+  "schema_sha256": "ba8a19c1d8a6ce5e52ee8f694d739b60ac30ebfad5076b8a93653bb7f224ae84"
+}

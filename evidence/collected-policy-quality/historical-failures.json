@@ -1,0 +1,458 @@
+[
+  {
+    "run": "live-acceptance.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 5,
+      "total": 5
+    }
+  },
+  {
+    "run": "live-acceptance.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "missing coverage",
+    "paths": [
+      "/application_method",
+      "/application_method"
+    ],
+    "quotes": {
+      "valid": 7,
+      "total": 7
+    }
+  },
+  {
+    "run": "live-acceptance.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 8,
+      "total": 8
+    }
+  },
+  {
+    "run": "live-acceptance.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "missing coverage",
+    "paths": [
+      "/application_method",
+      "/application_method"
+    ],
+    "quotes": {
+      "valid": 13,
+      "total": 13
+    }
+  },
+  {
+    "run": "live-acceptance.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-acceptance.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 6,
+      "total": 6
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "missing coverage",
+    "paths": [
+      "/benefits",
+      "/benefits"
+    ],
+    "quotes": {
+      "valid": 7,
+      "total": 7
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 7,
+      "total": 7
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "action evidence",
+    "paths": [
+      "/application_method"
+    ],
+    "quotes": {
+      "valid": 18,
+      "total": 18
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 2,
+      "total": 2
+    }
+  },
+  {
+    "run": "live-current-source.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-diagnostic.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 5,
+      "total": 5
+    }
+  },
+  {
+    "run": "live-diagnostic.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "missing coverage",
+    "paths": [
+      "/application_method",
+      "/effective_period/start_date"
+    ],
+    "quotes": {
+      "valid": 8,
+      "total": 8
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 5,
+      "total": 5
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 13,
+      "total": 13
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 9,
+      "total": 9
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "missing coverage",
+    "paths": [
+      "/eligibility/age_min",
+      "/eligibility/age_min"
+    ],
+    "quotes": {
+      "valid": 14,
+      "total": 14
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "pointer",
+    "paths": [
+      "/data/summary"
+    ],
+    "quotes": {
+      "valid": 2,
+      "total": 2
+    }
+  },
+  {
+    "run": "live-final.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-initial.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-initial.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "failed",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-initial.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-initial.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-initial.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "failed",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-initial.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "grounding": "raw response not recorded"
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 5,
+      "total": 5
+    }
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 8,
+      "total": 8
+    }
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 9,
+      "total": 9
+    }
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "duplicate evidence",
+    "paths": [],
+    "quotes": {
+      "valid": 17,
+      "total": 17
+    }
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-release-check.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "new_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 5,
+      "total": 5
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "new_policy",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 8,
+      "total": 8
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "changed_policy",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 9,
+      "total": 9
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "changed_policy",
+    "task": "extraction",
+    "status": "failed",
+    "model_schema_pass": true,
+    "grounding": "change description coverage",
+    "paths": [
+      "/application_method"
+    ],
+    "quotes": {
+      "valid": 14,
+      "total": 14
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "insufficient_information",
+    "task": "summary",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 2,
+      "total": 2
+    }
+  },
+  {
+    "run": "live-verified.json",
+    "case": "insufficient_information",
+    "task": "extraction",
+    "status": "success",
+    "model_schema_pass": true,
+    "grounding": "passed",
+    "quotes": {
+      "valid": 1,
+      "total": 1
+    }
+  }
+]

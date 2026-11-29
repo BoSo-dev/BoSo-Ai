@@ -1,0 +1,1981 @@
+{
+  "label": "before-real-30s",
+  "live": true,
+  "created_at": "2026-11-29T04:27:55.703128+00:00",
+  "dataset_sha256": "7ad055b07a438beff426966246187ec8b4959a6f3b7fa17ec5d365c28b37e49a",
+  "planned_case_ids": [
+    "gov24_161300000104",
+    "gov24_339000000104",
+    "gov24_401000000512",
+    "gov24_626000000651",
+    "gov24_641000000139",
+    "gov24_650000000301"
+  ],
+  "repeats": 1,
+  "pause_seconds": 15.0,
+  "implementation": "C:\\Users\\miso3\\OneDrive\\바탕 화면\\aimini\\BoSo-Ai\\.venv\\quality-baseline\\src\\boso_ai\\llm_client.py",
+  "source_sha256": {
+    "__init__.py": "fd8010731c3957475ef56de2475314a5dc64cb421bf020c252f0ac3b89f57d2d",
+    "__main__.py": "38c8b1dffda63df159f66f8ccc4b14ac2fb963da395c0f920dbb76e811ae12be",
+    "backend.py": "cdf31e84b5f919327d392dcc217aefcea108ff0347f291337c3f3a4af76698a8",
+    "chat_context.py": "d6d7cc38692bfe82a3abc664cac16059a64c2cf5ea9bd9c2ab59e9f9947f07e9",
+    "chatbot.py": "2f28a8f6e821ffe9d1d913ab3302edcc613a5483d21c4eb08a42d412ea11de2d",
+    "collected_analysis.py": "99941c4aa2574d2bbc0de6d58a5788e38f0f260cb45d03e0fdc221c7c0618411",
+    "collected_context.py": "94f0c266dc70927a2778deee74bc9840abc2c6146026bd386d05a7dcefb61730",
+    "collected_validation.py": "5c8001d88d6760a07c3e199d8cee3bea36633b55787125f91f71955f7ebf6a46",
+    "llm_client.py": "e477f6369ea28d5f92b6ebc5c4a136416721be66d79de4a69f52279dfe43f317",
+    "policy_context.py": "93ebd918593e276e0de2abbedb9e8666d995bdb2c1c6b75ea3ee79a7e65bd6ec",
+    "prompts.py": "f1b941f19407260bad6dbeb32f31ed89f736cc91d5ba9ce1fafd585b64f55ed1",
+    "results.py": "9e256089273efd094af0a11cfcf465181d70f0983c369feaa2e466fca0481873",
+    "summary.py": "2ca69a25229d457197c3e8263dc13509ccebfd27d2283d88bc0252b3b52c5761",
+    "todos.py": "73ff3ac1de5b466b49bec4181509d49ed88a4893e19dec2e84f78bb044175767"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "settings": {
+    "max_attempts": 1,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 30.0,
+    "total_timeout_seconds": 35.0
+  },
+  "entries": [
+    {
+      "case_id": "gov24_161300000104",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "f54e809d-3a3e-5555-bad4-699345a3de97",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "d1f3a50d3f05cefddc9be0a2fb3f110e3d09b18164aaa6878bdba64f434ae8c8",
+          "before_raw_hash": null,
+          "after_raw_hash": "0a5017748fe085bd6701930561c917add0a6c49c020686c1319f0565c6d6f59f"
+        },
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "K-패스는 국민 교통비 절감 및 대중교통 이용 활성화를 위해 월 15회 이상 대중교통 이용 시 지출액의 일정 비율을 현금으로 환급해주는 사업입니다. K-패스 사업 참여 지자체에 주민등록이 되어 있는 만 19세 이상 국민이 대상이며, 1일 최대 2회, 월 최대 60회까지 적용됩니다. 환급 비율은 일반층 20%, 청년층(만 19~34세) 30%, 저소득층(기초생활수급자 및 차상위계층) 53%, 2자녀 가구 30%, 3자녀 이상 가구 50%입니다. 신청은 K-패스 카드 발급 후 모바일 앱 또는 누리집을 통해 상시로 가능합니다.",
+            "change_summary": null,
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "e01",
+              "side": "after",
+              "field_path": "/detail/서비스목적",
+              "quote": "국민 교통비 절감 및 대중교통 이용 활성화를 위해\r\n정기적 대중교통 이용시 교통비 지출액의 일정비율 환급",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e02",
+              "side": "after",
+              "field_path": "/listing/지원내용",
+              "quote": "○ 월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회까지)\r\n - 일반층 : 20%\r\n - 청년층 : 30%\r\n  ㆍ 청년기본법에 따른 만19~34세\r\n - 저소득층 : 53%\r\n  ㆍ 기초생활보장법에 따른 기초생활수급자 및 차상위계층\r\n - 2자녀가구 : 30%\r\n - 3자녀 이상 가구 : 50%",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e03",
+              "side": "after",
+              "field_path": "/listing/선정기준",
+              "quote": "○ 지원조건\r\n - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자\r\n - 만 19세 이상의 국민\r\n - 청년층 : 청년기본법에 따른 만19~34세 국민\r\n - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e04",
+              "side": "after",
+              "field_path": "/listing/신청기한",
+              "quote": "상시신청",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e05",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "○ 신청방법 : K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": {
+            "data": {
+              "summary": "K-패스는 국민 교통비 절감 및 대중교통 이용 활성화를 위해 월 15회 이상 대중교통 이용 시 지출액의 일정 비율을 현금으로 환급해주는 사업입니다. K-패스 사업 참여 지자체에 주민등록이 되어 있는 만 19세 이상 국민이 대상이며, 1일 최대 2회, 월 최대 60회까지 적용됩니다. 환급 비율은 일반층 20%, 청년층(만 19~34세) 30%, 저소득층(기초생활수급자 및 차상위계층) 53%, 2자녀 가구 30%, 3자녀 이상 가구 50%입니다. 신청은 K-패스 카드 발급 후 모바일 앱 또는 누리집을 통해 상시로 가능합니다.",
+              "change_summary": null,
+              "additional_checks": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/detail/서비스목적",
+                "quote": "국민 교통비 절감 및 대중교통 이용 활성화를 위해\r\n정기적 대중교통 이용시 교통비 지출액의 일정비율 환급",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회까지)\r\n - 일반층 : 20%\r\n - 청년층 : 30%\r\n  ㆍ 청년기본법에 따른 만19~34세\r\n - 저소득층 : 53%\r\n  ㆍ 기초생활보장법에 따른 기초생활수급자 및 차상위계층\r\n - 2자녀가구 : 30%\r\n - 3자녀 이상 가구 : 50%",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/선정기준",
+                "quote": "○ 지원조건\r\n - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자\r\n - 만 19세 이상의 국민\r\n - 청년층 : 청년기본법에 따른 만19~34세 국민\r\n - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 신청방법 : K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)",
+                "targets": [
+                  "/summary"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 2619,
+                "candidatesTokenCount": 867,
+                "totalTokenCount": 3486,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 2619
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 7.5589
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": true,
+            "valid_quotes": 5,
+            "quote_count": 5,
+            "reason": null
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "○ 지원조건\n - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자\n - 만 19세 이상의 국민\n - 청년층 : 청년기본법에 따른 만19~34세 국민\n - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층",
+              "eligibility": {
+                "age_min": 19,
+                "age_max": 120,
+                "region_codes": [
+                  "seoul",
+                  "busan",
+                  "daegu",
+                  "incheon",
+                  "gwangju",
+                  "daejeon",
+                  "ulsan",
+                  "sejong",
+                  "gyeonggi",
+                  "gangwon",
+                  "chungbuk",
+                  "chungnam",
+                  "jeonbuk",
+                  "jeonnam",
+                  "gyeongbuk",
+                  "gyeongnam",
+                  "jeju"
+                ],
+                "transport_cards": [
+                  "k_pass"
+                ],
+                "transport_modes": [
+                  "bus",
+                  "subway"
+                ],
+                "additional_requirements": [
+                  "K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자",
+                  "만 19세 이상의 국민",
+                  "청년층 : 청년기본법에 따른 만19~34세 국민",
+                  "저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층"
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "○ 월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회까지)\n - 일반층 : 20%\n - 청년층 : 30%\n  ㆍ 청년기본법에 따른 만19~34세\n - 저소득층 : 53%\n  ㆍ 기초생활보장법에 따른 기초생활수급자 및 차상위계층\n - 2자녀가구 : 30%\n - 3자녀 이상 가구 : 50%",
+              "effective_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": null
+              },
+              "application_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": "상시신청"
+              },
+              "application_method": "○ 신청방법 : K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "k_pass_membership",
+                  "title": "K-패스 회원가입",
+                  "description": "K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)",
+                  "due_date": null,
+                  "url": "https://korea-pass.kr",
+                  "evidence_ids": [
+                    "e04",
+                    "e05"
+                  ],
+                  "needs_review": false,
+                  "review_reasons": []
+                }
+              ],
+              "additional_checks": [
+                "K-패스 사업에 참여하고 있는 지자체별 상세 참여 여부 및 세부 조건 확인 필요"
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 지원조건\r\n - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자\r\n - 만 19세 이상의 국민\r\n - 청년층 : 청년기본법에 따른 만19~34세 국민\r\n - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회까지)\r\n - 일반층 : 20%\r\n - 청년층 : 30%\r\n  ㆍ 청년기본법에 따른 만19~34세\r\n - 저소득층 : 53%\r\n  ㆍ 기초생활보장법에 따른 기초생활수급자 및 차상위계층\r\n - 2자녀가구 : 30%\r\n - 3자녀 이상 가구 : 50%",
+                "targets": [
+                  "/benefits"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/application_period",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 신청방법 : K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)",
+                "targets": [
+                  "/application_method",
+                  "/actions/0",
+                  "/actions/0/description"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/온라인신청사이트URL",
+                "quote": "https://korea-pass.kr",
+                "targets": [
+                  "/actions/0",
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3647,
+                "candidatesTokenCount": 1542,
+                "totalTokenCount": 5189,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3647
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 3.8526
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": false,
+            "valid_quotes": 5,
+            "quote_count": 5,
+            "reason": "unsupported number"
+          }
+        }
+      ],
+      "elapsed_seconds": 11.4513,
+      "raw_expectations": {
+        "age_min": true,
+        "benefits_contains": true,
+        "all_due_null": true,
+        "effective_dates_null": true
+      },
+      "usable_expectations": {
+        "age_min": false,
+        "benefits_contains": false,
+        "all_due_null": false,
+        "effective_dates_null": false
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "gov24_339000000104",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "31f24361-b4f0-555e-b970-ad75c3addfd9",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "20adf99d06c9417b038b62c44b092919f8db7b8d7c33906050cf54b676ff31e3",
+          "before_raw_hash": null,
+          "after_raw_hash": "d5a39bab40471cbe15e0b5d25eef56e381f30192b84c3c959cb5969d939ea4db"
+        },
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "부산광역시 사상구에서 학교 밖 청소년을 대상으로 교통비를 지원하는 사업입니다. 지원 대상은 사상구에 거주하는 학교 밖 청소년이며, listing의 지원 대상에는 만 9세 ~ 만 18세로 기재되어 있고 listing 및 detail의 지원 내용에는 만 13세 ~ 만 18세로 기재되어 있어 연령 조건에 대한 확인이 필요합니다. 신청 기한은 상시신청이며 사상구학교밖청소년지원센터에 방문하여 신청할 수 있습니다.",
+            "change_summary": null,
+            "additional_checks": [
+              "지원 대상 연령이 listing의 지원 대상(/listing/지원대상)에는 만 9세 ~ 만 18세로 기재되어 있으나, 지원 내용(/listing/지원내용 및 /detail/지원내용)에는 만 13세 ~ 만 18세로 상이하게 기재되어 있으므로 정확한 연령 기준 확인이 필요합니다."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "e01",
+              "side": "after",
+              "field_path": "/listing/서비스명",
+              "quote": "학교밖청소년 교통비 지원",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e02",
+              "side": "after",
+              "field_path": "/listing/소관기관명",
+              "quote": "부산광역시 사상구",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e03",
+              "side": "after",
+              "field_path": "/listing/지원대상",
+              "quote": "○ 사상구에 거주하는 만 9세 ~ 만 18세 학교 밖 청소년",
+              "targets": [
+                "/summary",
+                "/additional_checks"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e04",
+              "side": "after",
+              "field_path": "/listing/지원내용",
+              "quote": "○ 사상구에 거주하는 학교 밖 청소년 만 13세 ~ 만 18세 대상 교통비 지원",
+              "targets": [
+                "/summary",
+                "/additional_checks"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e05",
+              "side": "after",
+              "field_path": "/listing/신청기한",
+              "quote": "상시신청",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e06",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "○ 방문 신청\r\n - 기타 : 사상구학교밖청소년지원센터",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_RESPONSE_INVALID",
+            "message": "분석 응답 형식을 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": {
+            "data": {
+              "summary": "부산광역시 사상구에서 학교 밖 청소년을 대상으로 교통비를 지원하는 사업입니다. 지원 대상은 사상구에 거주하는 학교 밖 청소년이며, listing의 지원 대상에는 만 9세 ~ 만 18세로 기재되어 있고 listing 및 detail의 지원 내용에는 만 13세 ~ 만 18세로 기재되어 있어 연령 조건에 대한 확인이 필요합니다. 신청 기한은 상시신청이며 사상구학교밖청소년지원센터에 방문하여 신청할 수 있습니다.",
+              "change_summary": null,
+              "additional_checks": [
+                "지원 대상 연령이 listing의 지원 대상(/listing/지원대상)에는 만 9세 ~ 만 18세로 기재되어 있으나, 지원 내용(/listing/지원내용 및 /detail/지원내용)에는 만 13세 ~ 만 18세로 상이하게 기재되어 있으므로 정확한 연령 기준 확인이 필요합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/서비스명",
+                "quote": "학교밖청소년 교통비 지원",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/소관기관명",
+                "quote": "부산광역시 사상구",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 사상구에 거주하는 만 9세 ~ 만 18세 학교 밖 청소년",
+                "targets": [
+                  "/summary",
+                  "/additional_checks"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 사상구에 거주하는 학교 밖 청소년 만 13세 ~ 만 18세 대상 교통비 지원",
+                "targets": [
+                  "/summary",
+                  "/additional_checks"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e06",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 방문 신청\r\n - 기타 : 사상구학교밖청소년지원센터",
+                "targets": [
+                  "/summary"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 2012,
+                "candidatesTokenCount": 712,
+                "totalTokenCount": 2724,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 2012
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 2.1944
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": true,
+            "valid_quotes": 6,
+            "quote_count": 6,
+            "reason": null
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "○ 사상구에 거주하는 만 9세 ~ 만 18세 학교 밖 청소년",
+              "eligibility": {
+                "age_min": 9,
+                "age_max": 18,
+                "region_codes": [
+                  "busan"
+                ],
+                "transport_cards": [],
+                "transport_modes": [],
+                "additional_requirements": [
+                  "사상구에 거주하는 만 9세 ~ 만 18세 학교 밖 청소년",
+                  "지원내용에 '사상구에 거주하는 학교 밖 청소년 만 13세 ~ 만 18세 대상 교통비 지원'으로 기재된 내용과 지원대상에 '만 9세 ~ 만 18세'로 기재된 내용 간 연령 범위에 차이가 있습니다."
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "○ 사상구에 거주하는 학교 밖 청소년 만 13세 ~ 만 18세 대상 교통비 지원",
+              "effective_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": null
+              },
+              "application_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": "상시신청"
+              },
+              "application_method": "사상구학교밖청소년센터 방문 신청\r\n\r\n○ 필수: 청소년증 지참 \r\n\r\n○ 신청인 제출 서류\r\n- 주민등록등본\r\n- 정원외관리증명서 또는 미진학 사실확인서",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "visit_application",
+                  "title": "방문 신청",
+                  "description": "사상구학교밖청소년센터 방문 신청\r\n\r\n○ 필수: 청소년증 지참 \r\n\r\n○ 신청인 제출 서류\r\n- 주민등록등본\r\n- 정원외관리증명서 또는 미진학 사실확인서",
+                  "due_date": null,
+                  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005684&bnefType=all&svcId=339000000104",
+                  "evidence_ids": [
+                    "e04",
+                    "e05"
+                  ],
+                  "needs_review": false,
+                  "review_reasons": []
+                }
+              ],
+              "additional_checks": [
+                "지원대상 원문(만 9세 ~ 만 18세)과 지원내용 원문(만 13세 ~ 만 18세)의 연령 범위가 상충하므로 정확한 지원 대상 연령을 확인해야 합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 사상구에 거주하는 만 9세 ~ 만 18세 학교 밖 청소년",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 사상구에 거주하는 학교 밖 청소년 만 13세 ~ 만 18세 대상 교통비 지원",
+                "targets": [
+                  "/benefits"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/application_period",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/구비서류",
+                "quote": "사상구학교밖청소년센터 방문 신청\r\n\r\n○ 필수: 청소년증 지참 \r\n\r\n○ 신청인 제출 서류\r\n- 주민등록등본\r\n- 정원외관리증명서 또는 미진학 사실확인서",
+                "targets": [
+                  "/application_method",
+                  "/actions/0",
+                  "/actions/0/description"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/listing/상세조회URL",
+                "quote": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005684&bnefType=all&svcId=339000000104",
+                "targets": [
+                  "/actions/0",
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3040,
+                "candidatesTokenCount": 1276,
+                "totalTokenCount": 4316,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3040
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 3.1745
+            }
+          ],
+          "inspection": {
+            "schema_pass": false,
+            "evidence_pass": false,
+            "valid_quotes": 0,
+            "quote_count": 0,
+            "reason": "schema_invalid",
+            "schema_errors": [
+              {
+                "path": [
+                  "data",
+                  "actions",
+                  0,
+                  "url"
+                ],
+                "validator": "anyOf"
+              }
+            ]
+          }
+        }
+      ],
+      "elapsed_seconds": 5.4055,
+      "raw_expectations": {
+        "age_min": false,
+        "checks_required": true,
+        "all_due_null": true
+      },
+      "usable_expectations": {
+        "age_min": false,
+        "checks_required": false,
+        "all_due_null": false
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "gov24_401000000512",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "3125e7c6-da7a-5dd0-8639-cf587cd83845",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "1c33d23992dd2640868f32dc0ef7fb86a33eb2f32da1dea50269bdc9d571c5f6",
+          "before_raw_hash": null,
+          "after_raw_hash": "82461c788c0e4cd7553149718bea43858b2acd215c1ec1d7d9ee2f37f4d68c84"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_RESPONSE_INVALID",
+            "message": "분석 응답 형식을 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": {
+            "data": {
+              "summary": "시흥시에 주민등록을 둔 만 65세 이상 어르신을 대상으로 시흥시 경유 시내, 마을, 광역버스 및 똑버스 이용 요금을 분기별 최대 4만 원(연 최대 16만 원)까지 지원합니다. 신청은 신분증, 기존 G-PASS카드(소지자에 한함), 농협통장을 지참하여 관내 농협 및 농축협에 본인이 직접 방문하여 상시 신청할 수 있으며, 대리 신청은 불가합니다. 개인 비용으로 선충전 후 버스 이용 금액을 통장으로 분기 지급받는 방식으로 2026년 1월 1일부터 시행됩니다.",
+              "change_summary": null,
+              "additional_checks": [
+                "신청 기간이 상세 내용 및 목록에서 2025년 11월 3일부터 계속(상시신청)으로 기재되어 있으나, 서비스 시행일은 2026년 1월 1일이므로 사전 신청 일정에 대한 확인이 필요합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "시흥시에 주민등록을 둔 만 65세 이상",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "- 분기별 최대 4만원(연 최대16만원)\n- 시흥시 경유 시내,마을,광역버스(+똑버스) 요금 지원(공항버스, 시외버스는 지원 불가)\n- 개인비용으로 선 충전 후 버스 이용한 금액만큼 통장으로 분기 지급",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○신청방법:(필수)신분증, (소지자에 한함) 기존G-PASS카드, 농협통장 지참하여 관내 농협 및 농축협 본인 직접 방문(대리 신청 불가)",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "2026년 1월 1일 시행",
+                "targets": [
+                  "/summary",
+                  "/additional_checks"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 2434,
+                "candidatesTokenCount": 724,
+                "totalTokenCount": 3158,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 2434
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 2.8949
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": false,
+            "valid_quotes": 4,
+            "quote_count": 5,
+            "reason": "quote"
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "시흥시에 주민등록을 둔 만 65세 이상",
+              "eligibility": {
+                "age_min": 65,
+                "age_max": 120,
+                "region_codes": [
+                  "gyeonggi"
+                ],
+                "transport_cards": [],
+                "transport_modes": [
+                  "bus"
+                ],
+                "additional_requirements": [
+                  "시흥시에 주민등록을 둔 어르신",
+                  "시흥시 경유 시내,마을,광역버스(+똑버스) 요금 지원(공항버스, 시외버스는 지원 불가)",
+                  "개인비용으로 선 충전 후 버스 이용한 금액만큼 통장으로 분기 지급"
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "분기별 최대 4만원(연 최대16만원)",
+              "effective_period": {
+                "start_date": "2026-01-01",
+                "end_date": null,
+                "text": "2026년 1월 1일 시행"
+              },
+              "application_period": {
+                "start_date": "2025-11-03",
+                "end_date": null,
+                "text": "2025.11.3.(월)~ 계속"
+              },
+              "application_method": "관내 농협 및 농축협 본인 직접 방문(대리 신청 불가)",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "visit_apply",
+                  "title": "관내 농협 및 농축협 본인 직접 방문 신청",
+                  "description": "(필수)신분증, (소지자에 한함) 기존G-PASS카드, 농협통장 지참하여 관내 농협 및 농축협 본인 직접 방문(대리 신청 불가)",
+                  "due_date": null,
+                  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2170148&bnefType=all&svcId=401000000512",
+                  "evidence_ids": [
+                    "e04",
+                    "e05",
+                    "e06"
+                  ],
+                  "needs_review": true,
+                  "review_reasons": [
+                    "신청 마감일이 상시로 명시되어 있어 구체적인 종료일이 존재하지 않습니다."
+                  ]
+                }
+              ],
+              "additional_checks": [
+                "지원 대상 상세 요건 및 공항버스·시외버스 제외 등의 세부 운송수단 예외 사항을 확인해야 합니다.",
+                "지원금 지급 방식이 선충전 후 통장 지급 방식이므로 세부 지침 확인이 필요합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "시흥시에 주민등록을 둔 만 65세 이상",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "2026년 1월 1일 시행",
+                "targets": [
+                  "/effective_period",
+                  "/effective_period/start_date",
+                  "/effective_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "2025.11.3.(월)~ 계속",
+                "targets": [
+                  "/application_period",
+                  "/application_period/start_date",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○신청방법:(필수)신분증, (소지자에 한함) 기존G-PASS카드, 농협통장 지참하여 관내 농협 및 농축협 본인 직접 방문(대리 신청 불가)",
+                "targets": [
+                  "/application_method",
+                  "/actions/0",
+                  "/actions/0/description"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○신청방법:(필수)신분증, (소지자에 한함) 기존G-PASS카드, 농협통장 지참하여 관내 농협 및 농축협 본인 직접 방문(대리 신청 불가)",
+                "targets": [
+                  "/actions/0/title"
+                ]
+              },
+              {
+                "evidence_id": "e06",
+                "side": "after",
+                "field_path": "/listing/상세조회URL",
+                "quote": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2170148&bnefType=all&svcId=401000000512",
+                "targets": [
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3462,
+                "candidatesTokenCount": 1356,
+                "totalTokenCount": 4818,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3462
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 5.1235
+            }
+          ],
+          "inspection": {
+            "schema_pass": false,
+            "evidence_pass": false,
+            "valid_quotes": 0,
+            "quote_count": 0,
+            "reason": "schema_invalid",
+            "schema_errors": [
+              {
+                "path": [
+                  "data",
+                  "actions",
+                  0,
+                  "url"
+                ],
+                "validator": "anyOf"
+              }
+            ]
+          }
+        }
+      ],
+      "elapsed_seconds": 8.049,
+      "raw_expectations": {
+        "age_min": true,
+        "regions": true,
+        "action_kinds": true,
+        "all_due_null": true
+      },
+      "usable_expectations": {
+        "age_min": false,
+        "regions": false,
+        "action_kinds": false,
+        "all_due_null": false
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "gov24_626000000651",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "80fd2089-a531-52fa-86f3-110900c95f2b",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "386ed138e3281e23bcbd7ba2d56ce73413733c1433ac3e3b38227fa40a7bee72",
+          "before_raw_hash": null,
+          "after_raw_hash": "291ddcc8d3e00fda1aa7ef1844b6df3f5f4d7f662117f41612a88ef607f90190"
+        },
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "어린이의 부산 대중교통 무료 이용 지원을 목적으로, 만 6세~만 12세 어린이(외국인 포함)에게 부산 등록 시내·마을버스 및 도시철도를 교통카드 이용 시 0원으로 무료 지원(현금 이용 시 제외, 2000번 버스 및 동해선 제외)합니다. 신청 기한은 상시신청이며, 편의점 방문 또는 이동의 즐거움 앱을 통해 카드 등록 및 생년월일 입력으로 신청할 수 있습니다.",
+            "change_summary": null,
+            "additional_checks": [
+              "현금 이용 시 요금이 지불되므로 교통카드 이용이 필수인지 확인이 필요합니다.",
+              "2000번 버스 및 동해선이 제외되는 상세 사유 및 예외 적용 기준을 확인해야 합니다.",
+              "앱에 등록되지 않은 카드의 분실 시 잔액 환불 불가에 대한 주의사항을 검토해야 합니다."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "e01",
+              "side": "after",
+              "field_path": "/listing/서비스목적요약",
+              "quote": "어린이의 부산 대중교통 무료 이용 지원",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e02",
+              "side": "after",
+              "field_path": "/listing/지원대상",
+              "quote": "○ 만 6세~만 12세 어린이(외국인 포함)",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e03",
+              "side": "after",
+              "field_path": "/listing/지원내용",
+              "quote": "○ 만 6세~만 12세 어린이 부산 대중교통 무료\r\n\r\n - 교통카드 이용 시 0원 처리/＊ 현금 이용 시 요금 지불\r\n\r\n - 부산 등록 시내·마을버스, 도시철도(2000번 버스, 동해선 제외)",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e04",
+              "side": "after",
+              "field_path": "/listing/신청기한",
+              "quote": "상시신청",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            },
+            {
+              "evidence_id": "e05",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "○ 어린이 할인 등록 방법  \r\n\r\n1) 편의점에서 구매 후 직원에게 생년월일 등록 요청하면 즉시 할인 적용 \r\n\r\n2) 이동의 즐거움 앱 설치 후 NFC 기능으로 카드 등록 → '더 보기' 메뉴에서 어린이/청소년 할인 등록 → 생년월일 입력",
+              "targets": [
+                "/summary"
+              ],
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do"
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_RESPONSE_INVALID",
+            "message": "분석 응답 형식을 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": {
+            "data": {
+              "summary": "어린이의 부산 대중교통 무료 이용 지원을 목적으로, 만 6세~만 12세 어린이(외국인 포함)에게 부산 등록 시내·마을버스 및 도시철도를 교통카드 이용 시 0원으로 무료 지원(현금 이용 시 제외, 2000번 버스 및 동해선 제외)합니다. 신청 기한은 상시신청이며, 편의점 방문 또는 이동의 즐거움 앱을 통해 카드 등록 및 생년월일 입력으로 신청할 수 있습니다.",
+              "change_summary": null,
+              "additional_checks": [
+                "현금 이용 시 요금이 지불되므로 교통카드 이용이 필수인지 확인이 필요합니다.",
+                "2000번 버스 및 동해선이 제외되는 상세 사유 및 예외 적용 기준을 확인해야 합니다.",
+                "앱에 등록되지 않은 카드의 분실 시 잔액 환불 불가에 대한 주의사항을 검토해야 합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/서비스목적요약",
+                "quote": "어린이의 부산 대중교통 무료 이용 지원",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 만 6세~만 12세 어린이(외국인 포함)",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 만 6세~만 12세 어린이 부산 대중교통 무료\r\n\r\n - 교통카드 이용 시 0원 처리/＊ 현금 이용 시 요금 지불\r\n\r\n - 부산 등록 시내·마을버스, 도시철도(2000번 버스, 동해선 제외)",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 어린이 할인 등록 방법  \r\n\r\n1) 편의점에서 구매 후 직원에게 생년월일 등록 요청하면 즉시 할인 적용 \r\n\r\n2) 이동의 즐거움 앱 설치 후 NFC 기능으로 카드 등록 → '더 보기' 메뉴에서 어린이/청소년 할인 등록 → 생년월일 입력",
+                "targets": [
+                  "/summary"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 2204,
+                "candidatesTokenCount": 739,
+                "totalTokenCount": 2943,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 2204
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 2.8978
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": true,
+            "valid_quotes": 5,
+            "quote_count": 5,
+            "reason": null
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "만 6세~만 12세 어린이(외국인 포함)",
+              "eligibility": {
+                "age_min": 6,
+                "age_max": 12,
+                "region_codes": [
+                  "busan"
+                ],
+                "transport_cards": [],
+                "transport_modes": [
+                  "bus",
+                  "subway"
+                ],
+                "additional_requirements": [
+                  "외국인 포함",
+                  "교통카드 이용 시 0원 처리/＊ 현금 이용 시 요금 지불",
+                  "부산 등록 시내·마을버스, 도시철도(2000번 버스, 동해선 제외)"
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "만 6세~만 12세 어린이 부산 대중교통 무료 (교통카드 이용 시 0원 처리/＊ 현금 이용 시 요금 지불, 부산 등록 시내·마을버스, 도시철도(2000번 버스, 동해선 제외))",
+              "effective_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": null
+              },
+              "application_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": "상시신청"
+              },
+              "application_method": "방문신청||직접입력 (○ 어린이 할인 등록 방법   1) 편의점에서 구매 후 직원에게 생년월일 등록 요청하면 즉시 할인 적용  2) 이동의 즐거움 앱 설치 후 NFC 기능으로 카드 등록 → '더 보기' 메뉴에서 어린이/청소년 할인 등록 → 생년월일 입력)",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "apply_transit_discount",
+                  "title": "어린이 할인 등록",
+                  "description": "1) 편의점에서 구매 후 직원에게 생년월일 등록 요청하면 즉시 할인 적용 2) 이동의 즐거움 앱 설치 후 NFC 기능으로 카드 등록 → '더 보기' 메뉴에서 어린이/청소년 할인 등록 → 생년월일 입력",
+                  "due_date": null,
+                  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159241&bnefType=all&svcId=626000000651",
+                  "evidence_ids": [
+                    "e04",
+                    "e05",
+                    "e06"
+                  ],
+                  "needs_review": false,
+                  "review_reasons": []
+                }
+              ],
+              "additional_checks": [
+                "지원 지역은 부산광역시로 확인됨.",
+                "대중교통 종류 중 2000번 버스, 동해선은 제외됨에 유의."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 만 6세~만 12세 어린이(외국인 포함)",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 만 6세~만 12세 어린이 부산 대중교통 무료\r\n\r\n - 교통카드 이용 시 0원 처리/＊ 현금 이용 시 요금 지불\r\n\r\n - 부산 등록 시내·마을버스, 도시철도(2000번 버스, 동해선 제외)",
+                "targets": [
+                  "/benefits"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/application_period",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 어린이 할인 등록 방법  \r\n\r\n1) 편의점에서 구매 후 직원에게 생년월일 등록 요청하면 즉시 할인 적용 \r\n\r\n2) 이동의 즐거움 앱 설치 후 NFC 기능으로 카드 등록 → '더 보기' 메뉴에서 어린이/청소년 할인 등록 → 생년월일 입력",
+                "targets": [
+                  "/application_method",
+                  "/actions/0",
+                  "/actions/0/description"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/listing/신청방법",
+                "quote": "방문신청||직접입력",
+                "targets": [
+                  "/application_method",
+                  "/actions/0"
+                ]
+              },
+              {
+                "evidence_id": "e06",
+                "side": "after",
+                "field_path": "/listing/상세조회URL",
+                "quote": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159241&bnefType=all&svcId=626000000651",
+                "targets": [
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3232,
+                "candidatesTokenCount": 1387,
+                "totalTokenCount": 4619,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3232
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 3.2763
+            }
+          ],
+          "inspection": {
+            "schema_pass": false,
+            "evidence_pass": false,
+            "valid_quotes": 0,
+            "quote_count": 0,
+            "reason": "schema_invalid",
+            "schema_errors": [
+              {
+                "path": [
+                  "data",
+                  "actions",
+                  0,
+                  "url"
+                ],
+                "validator": "anyOf"
+              }
+            ]
+          }
+        }
+      ],
+      "elapsed_seconds": 6.1974,
+      "raw_expectations": {
+        "age_min": true,
+        "age_max": true,
+        "regions": false,
+        "all_due_null": true
+      },
+      "usable_expectations": {
+        "age_min": false,
+        "age_max": false,
+        "regions": false,
+        "all_due_null": false
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "gov24_641000000139",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "703aa47b-c04d-5b40-9a1c-e45cdddd2751",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "180a7b218dbb01b6763edbb75e9bdf3927190c76483ecb1795e42733008e16ee",
+          "before_raw_hash": null,
+          "after_raw_hash": "ab9a8e2553f65e931ef9cbabae0bf109b1b23a0d84ed133d319c8048ca2bd62b"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": {
+            "data": {
+              "summary": "경기도 어린이청소년 교통비 지원 사업은 대중교통 이용요금 인상에 따른 경기도 내 만 6~18세 어린이와 청소년의 교통비 부담을 완화하고 자전거 이용 활성화를 도모하기 위한 정책입니다. 신청일 기준 주민등록상 주소지가 경기도인 만 6~18세 어린이와 청소년을 대상으로 하며, 본인 명의 교통카드를 이용한 수도권 대중교통 실사용액을 연 24만 원(분기별 6만 원) 한도 내에서 지역화폐로 환급합니다. 또한 똑타 앱을 통한 공유자전거 결제 시 1천 원 즉시 할인을 지원합니다. 신청은 경기도 어린이 청소년 교통비 지원 포털을 통해 온라인으로 수시 접수할 수 있습니다.",
+              "change_summary": null,
+              "additional_checks": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/detail/서비스목적",
+                "quote": "대중교통 이용요금인상에 따른 경기도 6세~18세 어린이와 청소년의 교통비 부담 완화\n공유자전거 이용요금 지원을 통한 청소년 자전거 이용 활성화 및 탄소중립 실천",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/detail/지원대상",
+                "quote": "○ 신청일 기준 주민등록 상 주소지가 경기도인 만6~18세 어린이와 청소년",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/detail/지원내용",
+                "quote": "○ 경기도에 거주하는 만6~18세 어린이와 청소년 중 본인명의의 교통카드를 이용한 수도권 대중교통(경기, 서울, 인천 버스 및 지하철) 실 사용액을 연 24만원(분기별 6만원) 한도 지역화폐로 환급 \n※ 똑타 앱을 통해 공유자전거 결제시 1천원 즉시 할인",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/신청기한",
+                "quote": "수시 접수",
+                "targets": [
+                  "/summary"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/온라인신청사이트URL",
+                "quote": "https://www.gbuspb.kr/childUserMain.do",
+                "targets": [
+                  "/summary"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 2222,
+                "candidatesTokenCount": 716,
+                "totalTokenCount": 2938,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 2222
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 2.4986
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": false,
+            "valid_quotes": 3,
+            "quote_count": 5,
+            "reason": "quote"
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "○ 신청일 기준 주민등록 상 주소지가 경기도인 만6~18세 어린이와 청소년",
+              "eligibility": {
+                "age_min": 6,
+                "age_max": 18,
+                "region_codes": [
+                  "gyeonggi"
+                ],
+                "transport_cards": [],
+                "transport_modes": [
+                  "bus",
+                  "subway"
+                ],
+                "additional_requirements": [
+                  "주민등록 상 주소지가 경기도인 만6~18세 어린이와 청소년",
+                  "본인명의의 교통카드를 이용한 수도권 대중교통(경기, 서울, 인천 버스 및 지하철) 실 사용액"
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "○ 경기도에 거주하는 만6~18세 어린이와 청소년 중 본인명의의 교통카드를 이용한 수도권 대중교통(경기, 서울, 인천 버스 및 지하철) 실 사용액을 연 24만원(분기별 6만원) 한도 지역화폐로 환급 \r\n※ 똑타 앱을 통해 공유자전거 결제시 1천원 즉시 할인",
+              "effective_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": null
+              },
+              "application_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": "수시 접수"
+              },
+              "application_method": "○ 온라인 신청\r\n- 경기도 어린이 청소년 교통비 지원 포털 : https://www.gbuspb.kr/childUserMain.do",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "online_application",
+                  "title": "경기도 어린이 청소년 교통비 지원 포털 온라인 신청",
+                  "description": "온라인 신청 - 경기도 어린이 청소년 교통비 지원 포털 : https://www.gbuspb.kr/childUserMain.do",
+                  "due_date": null,
+                  "url": "https://www.gbuspb.kr/childUserMain.do",
+                  "evidence_ids": [
+                    "e04",
+                    "e05"
+                  ],
+                  "needs_review": false,
+                  "review_reasons": []
+                }
+              ],
+              "additional_checks": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 신청일 기준 주민등록 상 주소지가 경기도인 만6~18세 어린이와 청소년",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 경기도에 거주하는 만6~18세 어린이와 청소년 중 본인명의의 교통카드를 이용한 수도권 대중교통(경기, 서울, 인천 버스 및 지하철) 실 사용액을 연 24만원(분기별 6만원) 한도 지역화폐로 환급 \r\n※ 똑타 앱을 통해 공유자전거 결제시 1천원 즉시 할인",
+                "targets": [
+                  "/benefits"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "수시 접수",
+                "targets": [
+                  "/application_period",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 온라인 신청\r\n- 경기도 어린이 청소년 교통비 지원 포털 : https://www.gbuspb.kr/childUserMain.do",
+                "targets": [
+                  "/application_method",
+                  "/actions/0",
+                  "/actions/0/description"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/detail/온라인신청사이트URL",
+                "quote": "https://www.gbuspb.kr/childUserMain.do",
+                "targets": [
+                  "/actions/0",
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3250,
+                "candidatesTokenCount": 1130,
+                "totalTokenCount": 4380,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3250
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 3.0173
+            }
+          ],
+          "inspection": {
+            "schema_pass": true,
+            "evidence_pass": false,
+            "valid_quotes": 5,
+            "quote_count": 5,
+            "reason": "condition code"
+          }
+        }
+      ],
+      "elapsed_seconds": 5.5387,
+      "raw_expectations": {
+        "age_min": true,
+        "age_max": true,
+        "regions": true,
+        "action_kinds": true,
+        "all_due_null": true,
+        "effective_dates_null": true
+      },
+      "usable_expectations": {
+        "age_min": false,
+        "age_max": false,
+        "regions": false,
+        "action_kinds": false,
+        "all_due_null": false,
+        "effective_dates_null": false
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "gov24_650000000301",
+      "data_kind": "real_gov24_raw_evaluation_envelope",
+      "repeat": 1,
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "8c994bde-fa35-5369-b8c5-7502ba87f2cb",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "661163dd8877414b7050a294539bf5887d97b41b8ecf1e87eea7d31382565768",
+          "before_raw_hash": null,
+          "after_raw_hash": "36ef057ae4c9377430bdd6349fc5a099bcb9363a9cf0466b3736c3288dbdac85"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_PROVIDER_UNAVAILABLE",
+            "message": "모델에 연결하지 못했습니다.",
+            "retryable": true
+          }
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_RESPONSE_INVALID",
+            "message": "분석 응답 형식을 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      },
+      "stages": [
+        {
+          "task": "summary",
+          "raw": null,
+          "requests": [
+            {
+              "status": 503,
+              "usage": null,
+              "finish_reasons": [],
+              "seconds": 4.6672
+            }
+          ],
+          "inspection": {
+            "schema_pass": false,
+            "evidence_pass": false,
+            "valid_quotes": 0,
+            "quote_count": 0,
+            "reason": "no_parseable_response"
+          }
+        },
+        {
+          "task": "extraction",
+          "raw": {
+            "data": {
+              "target_description": "○ 지원대상: 2026년 1월 ~ 12월 중 도외검진을 받은 고엽제 후유(의)증 환자\n  * 연 1회 등급판정을 위한 신체검사에 한해 지원, 일반건강검진 제외",
+              "eligibility": {
+                "age_min": null,
+                "age_max": null,
+                "region_codes": [
+                  "jeju"
+                ],
+                "transport_cards": [],
+                "transport_modes": [],
+                "additional_requirements": [
+                  "2026년 1월 ~ 12월 중 도외검진을 받은 고엽제 후유(의)증 환자",
+                  "연 1회 등급판정을 위한 신체검사에 한해 지원, 일반건강검진 제외"
+                ],
+                "requires_confirmation": true
+              },
+              "benefits": "○ 지원내용: 항공료 및 도선료 실비(왕복요금)\n  * 예산범위 내 지원하며, 부가서비스(위탁수하물, 사전좌석 지정 등) 제외",
+              "effective_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": null
+              },
+              "application_period": {
+                "start_date": null,
+                "end_date": null,
+                "text": "상시신청"
+              },
+              "application_method": "○ 신청방법: 읍면동 주민센터 방문\n\n○ 지원절차: 고엽제 후유(의)증 환자 건강검진 신청(보훈청) > 검진의뢰 및 검진(보훈병원) > 고엽제후유의증환자 도외병원 수진교통비 신청(읍면동) > 교통비 지급(시)",
+              "changes": [],
+              "actions": [
+                {
+                  "kind": "application",
+                  "action_key": "visit_application",
+                  "title": "방문신청",
+                  "description": "읍면동 주민센터 방문",
+                  "due_date": null,
+                  "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005175&bnefType=all&svcId=650000000301",
+                  "evidence_ids": [
+                    "e04",
+                    "e05"
+                  ],
+                  "needs_review": false,
+                  "review_reasons": []
+                }
+              ],
+              "additional_checks": [
+                "지원대상 조건에 고엽제 후유(의)증 환자 및 도외검진, 연 1회 등급판정용 신체검사 한정 조건이 있으므로 추가 확인이 필요합니다."
+              ]
+            },
+            "evidence": [
+              {
+                "evidence_id": "e01",
+                "side": "after",
+                "field_path": "/listing/지원대상",
+                "quote": "○ 지원대상: 2026년 1월 ~ 12월 중 도외검진을 받은 고엽제 후유(의)증 환자\r\n  * 연 1회 등급판정을 위한 신체검사에 한해 지원, 일반건강검진 제외",
+                "targets": [
+                  "/target_description",
+                  "/eligibility"
+                ]
+              },
+              {
+                "evidence_id": "e02",
+                "side": "after",
+                "field_path": "/listing/지원내용",
+                "quote": "○ 지원내용: 항공료 및 도선료 실비(왕복요금)\r\n  * 예산범위 내 지원하며, 부가서비스(위탁수하물, 사전좌석 지정 등) 제외",
+                "targets": [
+                  "/benefits"
+                ]
+              },
+              {
+                "evidence_id": "e03",
+                "side": "after",
+                "field_path": "/listing/신청기한",
+                "quote": "상시신청",
+                "targets": [
+                  "/application_period",
+                  "/application_period/text"
+                ]
+              },
+              {
+                "evidence_id": "e04",
+                "side": "after",
+                "field_path": "/detail/신청방법",
+                "quote": "○ 신청방법: 읍면동 주민센터 방문\r\n\r\n○ 지원절차: 고엽제 후유(의)증 환자 건강검진 신청(보훈청) > 검진의뢰 및 검진(보훈병원) > 고엽제후유의증환자 도외병원 수진교통비 신청(읍면동) > 교통비 지급(시)",
+                "targets": [
+                  "/application_method",
+                  "/actions/0"
+                ]
+              },
+              {
+                "evidence_id": "e05",
+                "side": "after",
+                "field_path": "/listing/상세조회URL",
+                "quote": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005175&bnefType=all&svcId=650000000301",
+                "targets": [
+                  "/actions/0/url"
+                ]
+              }
+            ]
+          },
+          "requests": [
+            {
+              "status": 200,
+              "usage": {
+                "promptTokenCount": 3480,
+                "candidatesTokenCount": 1304,
+                "totalTokenCount": 4784,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 3480
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "finish_reasons": [
+                "STOP"
+              ],
+              "seconds": 10.9614
+            }
+          ],
+          "inspection": {
+            "schema_pass": false,
+            "evidence_pass": false,
+            "valid_quotes": 0,
+            "quote_count": 0,
+            "reason": "schema_invalid",
+            "schema_errors": [
+              {
+                "path": [
+                  "data",
+                  "actions",
+                  0,
+                  "url"
+                ],
+                "validator": "anyOf"
+              }
+            ]
+          }
+        }
+      ],
+      "elapsed_seconds": 15.6751,
+      "raw_expectations": {
+        "benefits_contains": true,
+        "action_kinds": true,
+        "all_due_null": true,
+        "checks_required": true
+      },
+      "usable_expectations": {
+        "benefits_contains": false,
+        "action_kinds": false,
+        "all_due_null": false,
+        "checks_required": false
+      },
+      "manual_review": "pending"
+    }
+  ],
+  "evaluator_sha256": "5f4f43587c0aaa200d081db23e17384bf6c7d91eb2ede2b4dd8164ad428e1720",
+  "metrics": {
+    "planned_analyses": 6,
+    "completed_analyses": 6,
+    "complete": true,
+    "status_counts": {
+      "partial": 3,
+      "failed": 3
+    },
+    "success_rate": 0.0,
+    "partial_rate": 0.5,
+    "failed_rate": 0.5,
+    "summary_success_rate": 0.5,
+    "extraction_success_rate": 0.0,
+    "wrapper_schema_pass_rate": 1.0,
+    "model_schema_pass_rate": 0.5833333333333334,
+    "evidence_validation_pass_rate": 0.25,
+    "quote_exactness": 0.9166666666666666,
+    "quoted_items": 36,
+    "parseable_evidence_tasks": 7,
+    "usable_expectation_pass_rate": 0.0,
+    "raw_expectation_pass_rate": 0.92,
+    "expectation_criteria": 25,
+    "mean_analysis_seconds": 8.7195,
+    "api_requests": 12,
+    "requests_with_token_usage": 11,
+    "tokens_observed": {
+      "promptTokenCount": 31602,
+      "candidatesTokenCount": 11753,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 43355
+    },
+    "failure_reasons": {
+      "unsupported number": 1,
+      "schema_invalid": 4,
+      "quote": 2,
+      "condition code": 1,
+      "no_parseable_response": 1
+    },
+    "semantic_accuracy": "manual_review_required_not_an_automatic_metric"
+  }
+}
