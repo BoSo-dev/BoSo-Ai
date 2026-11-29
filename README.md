@@ -43,6 +43,7 @@ GitHub CI도 같은 검사를 Python 3.12·3.14에서 실행하도록 구성했�
 
 ## 협업
 
+- [미검수 원본 분석 v1·백엔드 전달 안내](docs/COLLECTED_POLICY_ANALYSIS.md)
 - [정책 입력 모듈 사용법](docs/POLICY_CONTEXT.md)
 - [정책 요약 사용법·검증 범위](docs/POLICY_SUMMARY.md)
 - [To-Do 후보 추출 사용법·검증 범위](docs/POLICY_TODOS.md)

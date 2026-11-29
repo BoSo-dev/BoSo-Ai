@@ -1,0 +1,43 @@
+{
+  "branch": "feat/collected-policy-analysis",
+  "base_commit": "3f22a935d908f95ceee14907e9dd9351650f8fb9",
+  "implementation_state": "uncommitted",
+  "contract_commit": "969a305ccbb045afd311f966ddddec386fb1f807",
+  "python": "3.13.5",
+  "packages": {
+    "boso-ai": "0.1.0",
+    "pydantic": "2.14.4",
+    "jsonschema": "4.26.0",
+    "pytest": "9.0.2",
+    "ruff": "0.14.7"
+  },
+  "tests": {
+    "passed": 232,
+    "failed": 0,
+    "skipped": 2
+  },
+  "sha256": {
+    "README.md": "f7df683cff91aad7ea5afd52158bc18de6a1684d4bc4737522a30268f93dca1c",
+    "docs/COLLECTED_POLICY_ANALYSIS.md": "54b82ca5812f22bd48b7751a5d970b4404500523487b0ac467e4c9d9b3eb1298",
+    "evidence/collected-policy-analysis/README.md": "e0f68f18ed16b4072bd49ab3f7c02410ebfe6f27f0b27993e95bd66cb989f642",
+    "evidence/collected-policy-analysis/live-acceptance.json": "9bd98300a1ba9483426f8d1044de592d412119c970541b67917d7ff8ef53b8e9",
+    "evidence/collected-policy-analysis/live-current-source.json": "50adc4ca43c1b76bd9f3ec6a1883ecd8bab120e902a6b4efd44208294c18cfef",
+    "evidence/collected-policy-analysis/live-diagnostic.json": "151446beb772d69b2dcf7914a8996f98658564aad33fbd32f1f8fde975815b53",
+    "evidence/collected-policy-analysis/live-final.json": "37e28546970b446095e2fcb4501037207acef90c2ae36bd2ac81a0ea3822baea",
+    "evidence/collected-policy-analysis/live-initial.json": "2703e65c6273bae8fa64a8456b4cb7c2eb9ec7f39631f124abb14f8db2f7d0b8",
+    "evidence/collected-policy-analysis/live-release-check.json": "757cf495d54b1c0e3bf8bf19ae222f630d5774ba636923f365effda1f5373070",
+    "evidence/collected-policy-analysis/live-verified.json": "d0c0b7fb873569f733d90aa09ed906b3b4fb49e5198061f4328f7ccd8997e9ac",
+    "evidence/collected-policy-analysis/verification.txt": "11ff00da745286fd1c50ca680b509f6acf4c736d64c0c828bbae311fbfe04e88",
+    "pyproject.toml": "72317dd91d1cc6247694b5295b952f88926efeb8edc0b60b3a5e8e8f4181fc61",
+    "scripts/evaluate_collected.py": "258736833d7e6d5b0ff740ff99f12b3ac1681814e382e045cfba74be708249db",
+    "src/boso_ai/backend.py": "cdf31e84b5f919327d392dcc217aefcea108ff0347f291337c3f3a4af76698a8",
+    "src/boso_ai/collected_analysis.py": "99941c4aa2574d2bbc0de6d58a5788e38f0f260cb45d03e0fdc221c7c0618411",
+    "src/boso_ai/collected_context.py": "94f0c266dc70927a2778deee74bc9840abc2c6146026bd386d05a7dcefb61730",
+    "src/boso_ai/collected_validation.py": "5c8001d88d6760a07c3e199d8cee3bea36633b55787125f91f71955f7ebf6a46",
+    "src/boso_ai/contracts/policy-ai-analysis-output-v1.schema.json": "ba8a19c1d8a6ce5e52ee8f694d739b60ac30ebfad5076b8a93653bb7f224ae84",
+    "src/boso_ai/llm_client.py": "e477f6369ea28d5f92b6ebc5c4a136416721be66d79de4a69f52279dfe43f317",
+    "tests/fixtures/policy-ai-analysis-v1.examples.json": "679a4548a94d4842c563c14643d65e505f51128e829ce0d1c9329448ae092453",
+    "tests/test_collected_analysis.py": "66e0837e4f5ab30481c8887e8e1a04ce609271cba568ff32d65ebd4e888cc30c"
+  },
+  "wheel_sha256": "2135326ee79e806b78cb2a7b4ada2a620e43da8fa8bb2a7ce19084a7e199611e"
+}

@@ -8,6 +8,12 @@ from pydantic import SecretStr
 
 from boso_ai.chat_context import ChatContextError
 from boso_ai.chatbot import answer_policy_question
+from boso_ai.collected_analysis import (
+    CollectedPolicyAnalysis as CollectedPolicyAnalysis,
+)
+from boso_ai.collected_analysis import (
+    analyze_collected_policy as analyze_collected_policy,
+)
 from boso_ai.llm_client import GeminiClient, LLMError, LLMSettings
 from boso_ai.policy_context import PolicyContext, prepare_policy_context
 from boso_ai.results import CandidateModel, ChatReply, SummaryCandidate, TodoCandidate
