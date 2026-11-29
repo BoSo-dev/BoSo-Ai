@@ -1,0 +1,18 @@
+COMMAND: python -m ruff check .
+All checks passed!
+EXIT: 0
+
+Package verification (actual stdout excerpt):
+Latest installed wheel/schema/API outside repository: PASS
+
+COMMAND: python -m ruff format --check .
+28 files already formatted
+EXIT: 0
+
+COMMAND: python -m pytest -q --basetemp=.venv/pytest-collected-complete
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+..................................................................ss.... [ 92%]
+..................                                                       [100%]
+232 passed, 2 skipped in 7.88s
+EXIT: 0

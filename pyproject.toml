@@ -8,13 +8,16 @@ version = "0.1.0"
 description = "BoSo transport policy AI modules"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.12,<3"]
+dependencies = ["pydantic>=2.12,<3", "jsonschema>=4.26,<5"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.0.2", "ruff==0.14.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+boso_ai = ["contracts/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

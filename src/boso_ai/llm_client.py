@@ -135,9 +135,18 @@ def _retry_after(headers) -> float:
 
 
 def _generation_schema(task: Task):
+    return _simplify_schema(_MODELS[task].model_json_schema())
+
+
+def _simplify_schema(schema):
     # 제공자 제약 컴파일의 상태 폭증을 피한다. 실제 길이·범위·패턴 검사는
     # 응답 수신 후 기존 Pydantic 모델과 근거 검증에서 그대로 수행한다.
     constraints = {
+        "allOf",
+        "if",
+        "then",
+        "else",
+        "oneOf",
         "title",
         "minItems",
         "maxItems",
@@ -164,10 +173,10 @@ def _generation_schema(task: Task):
             return [simplify(item) for item in value]
         return value
 
-    return simplify(_MODELS[task].model_json_schema())
+    return simplify(schema)
 
 
-def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
+def _response_json(raw: bytes):
     if len(raw) > _LIMIT:
         raise ValueError("response too large")
     data = _json(raw)
@@ -191,7 +200,70 @@ def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
         if not isinstance(part.get("text"), str) or "functionCall" in part:
             raise ValueError("text required")
         chunks.append(part["text"])
-    result = _MODELS[task].model_validate(_json("".join(chunks)))
+    return _json("".join(chunks))
+
+
+def _structured_generation_schema(schema, payload):
+    """미검수 응답의 생성 문법만 좁힌다. 수신 응답·공유 검증 Schema는 수정하지 않는다."""
+    generated = _simplify_schema(schema)
+    definitions = generated.get("$defs", {})
+    if "evidence" not in definitions:
+        return generated
+    from boso_ai.collected_validation import leaves, safe_url
+
+    properties = definitions["evidence"]["properties"]
+    paths = sorted(
+        {
+            path
+            for side in ("before", "after")
+            for path, value in leaves(payload.get(side))
+            if isinstance(value, str) and len(path) <= 512
+        }
+    )
+    if paths:
+        properties["field_path"]["enum"] = paths
+    targets = ["/summary", "/change_summary", "/additional_checks"]
+    if "extraction_data" in definitions:
+        targets = [
+            "/target_description",
+            "/eligibility",
+            "/benefits",
+            "/application_method",
+            "/additional_checks",
+        ]
+        for period in ("effective_period", "application_period"):
+            targets.extend([f"/{period}", f"/{period}/start_date", f"/{period}/end_date"])
+        for i in range(schema["$defs"]["extraction_data"]["properties"]["actions"]["maxItems"]):
+            targets.extend([f"/actions/{i}", f"/actions/{i}/due_date", f"/actions/{i}/url"])
+        targets.extend(
+            path
+            for i in range(schema["$defs"]["extraction_data"]["properties"]["changes"]["maxItems"])
+            for path in (
+                f"/changes/{i}",
+                f"/changes/{i}/before",
+                f"/changes/{i}/after",
+                f"/changes/{i}/description",
+            )
+        )
+        urls = sorted(
+            {
+                value
+                for _, value in leaves(payload.get("after"))
+                if isinstance(value, str) and safe_url(value)
+            }
+        )
+        definitions["action"]["properties"]["url"] = (
+            {"anyOf": [{"type": "string", "enum": urls}, {"type": "null"}]}
+            if urls
+            else {"type": "null"}
+        )
+    properties["targets"]["minItems"] = 1
+    properties["targets"]["items"]["enum"] = targets
+    return generated
+
+
+def _parse(raw: bytes, task: Task, context: PolicyContext | ChatContext):
+    result = _MODELS[task].model_validate(_response_json(raw))
     if task == "chat":
         return ground_chat_reply(result, context)
     if task == "summary" and context.policy.is_example and not result.needs_review:
@@ -273,6 +345,29 @@ class GeminiClient:
                 raise ValueError("input too large")
         except (PolicyContextError, TypeError, ValueError, RecursionError):
             raise LLMError("LLM_INVALID_INPUT") from None
+        return self._send(encoded, lambda raw: _parse(raw, task, context))
+
+    def generate_structured(self, *, payload, instruction, schema):
+        """미검수 분석의 작업별 JSON만 생성한다. 구조·근거 검증은 호출자가 수행한다."""
+        body = {
+            "systemInstruction": {"parts": [{"text": instruction}]},
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [{"text": json.dumps(payload, ensure_ascii=False, allow_nan=False)}],
+                }
+            ],
+            "generationConfig": {
+                "candidateCount": 1,
+                "maxOutputTokens": self.settings.max_output_tokens,
+                "responseMimeType": "application/json",
+                "responseJsonSchema": _structured_generation_schema(schema, payload),
+            },
+        }
+        encoded = json.dumps(body, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        return self._send(encoded, _response_json)
+
+    def _send(self, encoded, parse):
         endpoint = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
             + self.settings.model
@@ -301,7 +396,7 @@ class GeminiClient:
                 if time.monotonic() >= deadline:
                     raise LLMError("LLM_TIMEOUT", attempts=attempt)
                 try:
-                    return _parse(raw, task, context)
+                    return parse(raw)
                 except LLMError as exc:
                     raise LLMError(exc.code, attempts=attempt) from None
                 except (

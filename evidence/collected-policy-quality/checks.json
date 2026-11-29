@@ -1,0 +1,26 @@
+[
+  {
+    "check": "lint-final",
+    "exit_code": 0
+  },
+  {
+    "check": "format-final",
+    "exit_code": 0
+  },
+  {
+    "check": "regression-final",
+    "exit_code": 0
+  },
+  {
+    "check": "wheel-final",
+    "exit_code": 0
+  },
+  {
+    "check": "wheel-install",
+    "exit_code": 0
+  },
+  {
+    "check": "installed-call",
+    "exit_code": 0
+  }
+]
